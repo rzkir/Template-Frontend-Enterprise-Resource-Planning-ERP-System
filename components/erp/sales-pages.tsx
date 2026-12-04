@@ -9,7 +9,6 @@ import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
 import { DataTable } from "@/components/erp/data-table";
 import { Field, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
-import type { Customer, Lead } from "@/types/erp";
 import { cn } from "@/lib/utils";
 
 const stages: { id: Lead["stage"]; label: string }[] = [

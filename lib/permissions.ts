@@ -1,5 +1,3 @@
-import type { Action, ModuleId, PermissionMatrix, RoleId } from "@/types/erp";
-
 export const ALL_ACTIONS: Action[] = [
   "view",
   "create",
@@ -73,7 +71,9 @@ function grant(actions: Action[]) {
 }
 
 export const DEFAULT_PERMISSIONS: PermissionMatrix = {
-  super_admin: Object.fromEntries(MODULES.map((item) => [item.id, manage])) as PermissionMatrix["super_admin"],
+  super_admin: Object.fromEntries(
+    MODULES.map((item) => [item.id, manage]),
+  ) as PermissionMatrix["super_admin"],
   director: {
     dashboard: review,
     hr: review,

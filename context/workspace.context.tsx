@@ -1,76 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { toast } from "@/components/ui/toast";
-import { useCache } from "@/hooks/cache";
-import { allows } from "@/lib/permissions";
-import { uid } from "@/lib/format";
-import { createInitialData } from "@/mocks/initial-data";
-import type {
-  Action,
-  Activity,
-  ApprovalItem,
-  Asset,
-  Customer,
-  Department,
-  DocumentItem,
-  Employee,
-  ExpenseClaim,
-  Lead,
-  ModuleId,
-  Product,
-  PurchaseRequest,
-  RoleId,
-  StockMovement,
-  Supplier,
-  Task,
-  Workflow,
-  WorkspaceData,
-} from "@/types/erp";
-import { useSession } from "@/context/session.context";
 
-type WorkspaceContextValue = {
-  data: WorkspaceData;
-  can: (module: ModuleId, action: Action) => boolean;
-  resetDemo: () => void;
-  updateCompany: (patch: Partial<WorkspaceData["company"]>) => void;
-  updatePreferences: (patch: Partial<WorkspaceData["preferences"]>) => void;
-  togglePermission: (role: RoleId, module: ModuleId, action: Action) => void;
-  updateWorkflow: (workflow: Workflow) => void;
-  setUserRole: (userId: string, role: RoleId) => void;
-  setUserStatus: (userId: string, status: WorkspaceData["users"][number]["status"]) => void;
-  saveEmployee: (employee: Employee, isNew: boolean) => void;
-  archiveEmployee: (id: string) => void;
-  saveDepartment: (department: Department, isNew: boolean) => void;
-  checkIn: (employeeId: string) => void;
-  checkOut: (employeeId: string) => void;
-  requestCorrection: (employeeId: string, date: string, note: string) => void;
-  requestLeave: (input: Omit<WorkspaceData["leaves"][number], "id" | "status" | "createdAt">) => void;
-  saveExpense: (input: Omit<ExpenseClaim, "id" | "number" | "status"> & { status?: ExpenseClaim["status"] }) => void;
-  payExpense: (id: string) => void;
-  savePurchaseRequest: (input: Omit<PurchaseRequest, "id" | "requestNumber" | "status" | "createdAt" | "updatedAt">) => void;
-  createOrderFromRequest: (requestId: string) => void;
-  advancePurchaseOrder: (id: string) => void;
-  receiveGoods: (orderId: string) => void;
-  saveProduct: (product: Product, isNew: boolean) => void;
-  saveSupplier: (supplier: Supplier, isNew: boolean) => void;
-  saveCustomer: (customer: Customer, isNew: boolean) => void;
-  saveMovement: (movement: Omit<StockMovement, "id" | "number" | "status"> & { status?: StockMovement["status"] }) => void;
-  confirmTransfer: (id: string) => void;
-  adjustStock: (productId: string, warehouseId: string, delta: number, note: string) => void;
-  moveLead: (id: string, stage: Lead["stage"]) => void;
-  advanceSalesOrder: (id: string) => void;
-  acceptQuote: (id: string) => void;
-  saveProject: (project: WorkspaceData["projects"][number], isNew: boolean) => void;
-  moveTask: (id: string, status: Task["status"]) => void;
-  saveAsset: (asset: Asset, isNew: boolean) => void;
-  addDocument: (doc: Omit<DocumentItem, "id" | "version" | "downloads" | "updatedAt">) => void;
-  downloadDocument: (id: string) => void;
-  decideApproval: (id: string, decision: "approve" | "reject" | "revision", note: string) => void;
-  markNotification: (id: string) => void;
-  markAllNotifications: () => void;
-  recordPayment: (invoiceId: string, amount: number) => void;
-};
+import { toast } from "@/components/ui/toast";
+
+import { useCache } from "@/hooks/cache";
+
+import { allows } from "@/lib/permissions";
+
+import { uid } from "@/lib/format";
+
+import raw from "@/constants/data.json";
+
+import { useSession } from "@/context/session.context";
 
 const WorkspaceContext = React.createContext<WorkspaceContextValue | null>(null);
 
@@ -78,9 +20,16 @@ function stamp() {
   return new Date().toISOString();
 }
 
+function freshData(): WorkspaceData {
+  const copy = structuredClone(raw);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+  delete (copy as any).charts;
+  return copy as WorkspaceData;
+}
+
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const { session } = useSession();
-  const [data, setData] = React.useState<WorkspaceData>(() => createInitialData());
+  const [data, setData] = React.useState<WorkspaceData>(freshData);
   const [storedPrefs, setStoredPrefs] = useCache("erp.prefs");
   const preferences = React.useMemo(() => {
     if (!storedPrefs) return data.preferences;
@@ -120,7 +69,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       can,
       resetDemo: () => {
         setStoredPrefs(null);
-        setData(createInitialData());
+        setData(freshData());
         notify("Data demo dikembalikan", "Perubahan prototipe di memori telah direset.", "info");
       },
       updateCompany: (patch) => {
@@ -433,10 +382,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         setData((current) => {
           const stock = current.stock.some((item) => item.productId === productId && item.warehouseId === warehouseId)
             ? current.stock.map((item) =>
-                item.productId === productId && item.warehouseId === warehouseId
-                  ? { ...item, quantity: Math.max(0, item.quantity + delta) }
-                  : item,
-              )
+              item.productId === productId && item.warehouseId === warehouseId
+                ? { ...item, quantity: Math.max(0, item.quantity + delta) }
+                : item,
+            )
             : [...current.stock, { id: uid("stk"), productId, warehouseId, quantity: Math.max(0, delta), location: "Umum" }];
           return log(
             {

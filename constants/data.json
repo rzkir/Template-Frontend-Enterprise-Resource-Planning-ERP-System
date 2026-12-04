@@ -1,0 +1,2911 @@
+{
+  "company": {
+    "name": "Sinar Nusantara",
+    "legalName": "PT Sinar Nusantara",
+    "npwp": "01.234.567.8-012.000",
+    "email": "halo@sinarnusantara.co.id",
+    "phone": "021-50998877",
+    "address": "Jl. Jenderal Sudirman Kav. 52-53",
+    "city": "Jakarta Selatan",
+    "timezone": "Asia/Jakarta",
+    "currency": "IDR",
+    "fiscalYearStart": 1
+  },
+  "departments": [
+    {
+      "id": "dept_direksi",
+      "name": "Direksi",
+      "code": "DIR",
+      "budget": 1200000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_keu",
+      "name": "Keuangan",
+      "code": "FIN",
+      "headId": "emp_maya",
+      "budget": 2400000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_sdm",
+      "name": "Sumber Daya Manusia",
+      "code": "HR",
+      "headId": "emp_rina",
+      "budget": 1800000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_proc",
+      "name": "Pengadaan",
+      "code": "PRC",
+      "headId": "emp_dimas",
+      "parentId": "dept_ops",
+      "budget": 6500000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_gudang",
+      "name": "Gudang",
+      "code": "WHS",
+      "headId": "emp_andi",
+      "parentId": "dept_ops",
+      "budget": 900000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_sales",
+      "name": "Penjualan",
+      "code": "SLS",
+      "headId": "emp_lala",
+      "budget": 3200000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_ops",
+      "name": "Operasional",
+      "code": "OPS",
+      "headId": "emp_budi",
+      "budget": 4100000000,
+      "status": "active"
+    },
+    {
+      "id": "dept_tech",
+      "name": "Teknologi",
+      "code": "TEC",
+      "headId": "emp_aditya",
+      "budget": 2750000000,
+      "status": "active"
+    }
+  ],
+  "positions": [
+    {
+      "id": "pos_dir",
+      "name": "Direktur",
+      "departmentId": "dept_direksi"
+    },
+    {
+      "id": "pos_mgr_fin",
+      "name": "Manajer Keuangan",
+      "departmentId": "dept_keu"
+    },
+    {
+      "id": "pos_staff_fin",
+      "name": "Staf Keuangan",
+      "departmentId": "dept_keu"
+    },
+    {
+      "id": "pos_mgr_hr",
+      "name": "Manajer SDM",
+      "departmentId": "dept_sdm"
+    },
+    {
+      "id": "pos_staff_hr",
+      "name": "Staf SDM",
+      "departmentId": "dept_sdm"
+    },
+    {
+      "id": "pos_mgr_ops",
+      "name": "Manajer Operasional",
+      "departmentId": "dept_ops"
+    },
+    {
+      "id": "pos_proc",
+      "name": "Staf Pengadaan",
+      "departmentId": "dept_proc"
+    },
+    {
+      "id": "pos_wh",
+      "name": "Kepala Gudang",
+      "departmentId": "dept_gudang"
+    },
+    {
+      "id": "pos_ae",
+      "name": "Account Executive",
+      "departmentId": "dept_sales"
+    },
+    {
+      "id": "pos_it",
+      "name": "Analis Sistem",
+      "departmentId": "dept_tech"
+    },
+    {
+      "id": "pos_staff",
+      "name": "Staf Operasional",
+      "departmentId": "dept_ops"
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp_aditya",
+      "employeeNumber": "EMP-2021-001",
+      "firstName": "Aditya",
+      "lastName": "Pratama",
+      "email": "aditya@sinarnusantara.co.id",
+      "phone": "081200000001",
+      "departmentId": "dept_tech",
+      "positionId": "pos_it",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2021-03-01",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 28000000,
+      "documents": [
+        {
+          "id": "emp_aditya_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_aditya",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_sari",
+      "employeeNumber": "EMP-2018-004",
+      "firstName": "Sari",
+      "lastName": "Wulandari",
+      "email": "sari@sinarnusantara.co.id",
+      "phone": "081200000002",
+      "departmentId": "dept_direksi",
+      "positionId": "pos_dir",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2018-01-15",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 65000000,
+      "documents": [
+        {
+          "id": "emp_sari_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_sari",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_budi",
+      "employeeNumber": "EMP-2019-011",
+      "firstName": "Budi",
+      "lastName": "Santoso",
+      "email": "budi@sinarnusantara.co.id",
+      "phone": "081200000003",
+      "departmentId": "dept_ops",
+      "positionId": "pos_mgr_ops",
+      "managerId": "emp_sari",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2019-06-01",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 32000000,
+      "documents": [
+        {
+          "id": "emp_budi_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_budi",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_maya",
+      "employeeNumber": "EMP-2020-018",
+      "firstName": "Maya",
+      "lastName": "Kusuma",
+      "email": "maya@sinarnusantara.co.id",
+      "phone": "081200000004",
+      "departmentId": "dept_keu",
+      "positionId": "pos_mgr_fin",
+      "managerId": "emp_sari",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2020-02-10",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 30000000,
+      "documents": [
+        {
+          "id": "emp_maya_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_maya",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_rina",
+      "employeeNumber": "EMP-2020-021",
+      "firstName": "Rina",
+      "lastName": "Hartati",
+      "email": "rina@sinarnusantara.co.id",
+      "phone": "081200000005",
+      "departmentId": "dept_sdm",
+      "positionId": "pos_mgr_hr",
+      "managerId": "emp_sari",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2020-08-03",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 27500000,
+      "documents": [
+        {
+          "id": "emp_rina_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_rina",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_dimas",
+      "employeeNumber": "EMP-2022-033",
+      "firstName": "Dimas",
+      "lastName": "Nugroho",
+      "email": "dimas@sinarnusantara.co.id",
+      "phone": "081200000006",
+      "departmentId": "dept_proc",
+      "positionId": "pos_proc",
+      "managerId": "emp_budi",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2022-01-17",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 16500000,
+      "documents": [
+        {
+          "id": "emp_dimas_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_dimas",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_andi",
+      "employeeNumber": "EMP-2021-028",
+      "firstName": "Andi",
+      "lastName": "Wijaya",
+      "email": "andi@sinarnusantara.co.id",
+      "phone": "081200000007",
+      "departmentId": "dept_gudang",
+      "positionId": "pos_wh",
+      "managerId": "emp_budi",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2021-11-08",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 14000000,
+      "documents": [
+        {
+          "id": "emp_andi_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_andi",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_lala",
+      "employeeNumber": "EMP-2023-041",
+      "firstName": "Lala",
+      "lastName": "Putri",
+      "email": "lala@sinarnusantara.co.id",
+      "phone": "081200000008",
+      "departmentId": "dept_sales",
+      "positionId": "pos_ae",
+      "managerId": "emp_budi",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2023-04-12",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 15000000,
+      "documents": [
+        {
+          "id": "emp_lala_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_lala",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_joko",
+      "employeeNumber": "EMP-2024-052",
+      "firstName": "Joko",
+      "lastName": "Susilo",
+      "email": "joko@sinarnusantara.co.id",
+      "phone": "081200000009",
+      "departmentId": "dept_ops",
+      "positionId": "pos_staff",
+      "managerId": "emp_budi",
+      "employmentType": "contract",
+      "employmentStatus": "active",
+      "joinDate": "2024-09-01",
+      "contractEnd": "2026-08-31",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 9500000,
+      "documents": [
+        {
+          "id": "emp_joko_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_joko",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_hendra",
+      "employeeNumber": "EMP-2022-036",
+      "firstName": "Hendra",
+      "lastName": "Lesmana",
+      "email": "hendra@sinarnusantara.co.id",
+      "phone": "081200000010",
+      "departmentId": "dept_keu",
+      "positionId": "pos_staff_fin",
+      "managerId": "emp_maya",
+      "employmentType": "permanent",
+      "employmentStatus": "active",
+      "joinDate": "2022-05-20",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 13000000,
+      "documents": [
+        {
+          "id": "emp_hendra_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "userId": "usr_hendra",
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    },
+    {
+      "id": "emp_nisa",
+      "employeeNumber": "EMP-2025-060",
+      "firstName": "Nisa",
+      "lastName": "Aulia",
+      "email": "nisa@sinarnusantara.co.id",
+      "phone": "081200000011",
+      "departmentId": "dept_sdm",
+      "positionId": "pos_staff_hr",
+      "managerId": "emp_rina",
+      "employmentType": "internship",
+      "employmentStatus": "inactive",
+      "joinDate": "2025-07-01",
+      "birthDate": "1994-04-12",
+      "gender": "Laki-laki",
+      "address": "Jakarta",
+      "emergencyName": "Keluarga terdekat",
+      "emergencyPhone": "081300000000",
+      "basicSalary": 4000000,
+      "documents": [
+        {
+          "id": "emp_nisa_ktp",
+          "name": "KTP.pdf",
+          "category": "Identitas"
+        }
+      ],
+      "createdAt": "2026-12-04T02:00:00.000Z",
+      "updatedAt": "2026-12-04T02:00:00.000Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_emp_aditya_2026-12-01",
+      "employeeId": "emp_aditya",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_aditya_2026-12-02",
+      "employeeId": "emp_aditya",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_aditya_2026-12-03",
+      "employeeId": "emp_aditya",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_aditya_2026-12-04",
+      "employeeId": "emp_aditya",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_budi_2026-12-01",
+      "employeeId": "emp_budi",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_budi_2026-12-02",
+      "employeeId": "emp_budi",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_budi_2026-12-03",
+      "employeeId": "emp_budi",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_budi_2026-12-04",
+      "employeeId": "emp_budi",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_maya_2026-12-01",
+      "employeeId": "emp_maya",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_maya_2026-12-02",
+      "employeeId": "emp_maya",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_maya_2026-12-03",
+      "employeeId": "emp_maya",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_maya_2026-12-04",
+      "employeeId": "emp_maya",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_rina_2026-12-01",
+      "employeeId": "emp_rina",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_rina_2026-12-02",
+      "employeeId": "emp_rina",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_rina_2026-12-03",
+      "employeeId": "emp_rina",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_rina_2026-12-04",
+      "employeeId": "emp_rina",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_dimas_2026-12-01",
+      "employeeId": "emp_dimas",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_dimas_2026-12-02",
+      "employeeId": "emp_dimas",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_dimas_2026-12-03",
+      "employeeId": "emp_dimas",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_dimas_2026-12-04",
+      "employeeId": "emp_dimas",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_andi_2026-12-01",
+      "employeeId": "emp_andi",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_andi_2026-12-02",
+      "employeeId": "emp_andi",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_andi_2026-12-03",
+      "employeeId": "emp_andi",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_andi_2026-12-04",
+      "employeeId": "emp_andi",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_lala_2026-12-01",
+      "employeeId": "emp_lala",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_lala_2026-12-02",
+      "employeeId": "emp_lala",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_lala_2026-12-03",
+      "employeeId": "emp_lala",
+      "date": "2026-12-03",
+      "status": "leave"
+    },
+    {
+      "id": "att_emp_lala_2026-12-04",
+      "employeeId": "emp_lala",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_joko_2026-12-01",
+      "employeeId": "emp_joko",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_joko_2026-12-02",
+      "employeeId": "emp_joko",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_joko_2026-12-03",
+      "employeeId": "emp_joko",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_joko_2026-12-04",
+      "employeeId": "emp_joko",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_hendra_2026-12-01",
+      "employeeId": "emp_hendra",
+      "date": "2026-12-01",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_hendra_2026-12-02",
+      "employeeId": "emp_hendra",
+      "date": "2026-12-02",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_hendra_2026-12-03",
+      "employeeId": "emp_hendra",
+      "date": "2026-12-03",
+      "checkIn": "08:02",
+      "checkOut": "17:05",
+      "status": "present"
+    },
+    {
+      "id": "att_emp_hendra_2026-12-04",
+      "employeeId": "emp_hendra",
+      "date": "2026-12-04",
+      "checkIn": "08:02",
+      "status": "present"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "lv_1",
+      "employeeId": "emp_joko",
+      "type": "annual",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-16",
+      "days": 2,
+      "reason": "Acara keluarga di Bandung.",
+      "status": "pending",
+      "createdAt": "2026-12-02T03:00:00.000Z"
+    },
+    {
+      "id": "lv_2",
+      "employeeId": "emp_lala",
+      "type": "sick",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-03",
+      "days": 1,
+      "reason": "Demam.",
+      "status": "approved",
+      "createdAt": "2026-12-03T01:00:00.000Z"
+    },
+    {
+      "id": "lv_3",
+      "employeeId": "emp_dimas",
+      "type": "special",
+      "startDate": "2026-11-20",
+      "endDate": "2026-11-20",
+      "days": 1,
+      "reason": "Mengurus dokumen kependudukan.",
+      "status": "approved",
+      "createdAt": "2026-11-18T02:00:00.000Z"
+    },
+    {
+      "id": "lv_4",
+      "employeeId": "emp_andi",
+      "type": "annual",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-24",
+      "days": 3,
+      "reason": "Liburan akhir tahun.",
+      "status": "revision",
+      "createdAt": "2026-12-01T04:00:00.000Z"
+    }
+  ],
+  "leaveBalances": [
+    {
+      "employeeId": "emp_joko",
+      "annual": 12,
+      "annualUsed": 4,
+      "sick": 6,
+      "sickUsed": 1,
+      "special": 3,
+      "specialUsed": 0
+    },
+    {
+      "employeeId": "emp_lala",
+      "annual": 12,
+      "annualUsed": 2,
+      "sick": 6,
+      "sickUsed": 1,
+      "special": 3,
+      "specialUsed": 0
+    },
+    {
+      "employeeId": "emp_dimas",
+      "annual": 12,
+      "annualUsed": 6,
+      "sick": 6,
+      "sickUsed": 0,
+      "special": 3,
+      "specialUsed": 1
+    },
+    {
+      "employeeId": "emp_andi",
+      "annual": 12,
+      "annualUsed": 3,
+      "sick": 6,
+      "sickUsed": 0,
+      "special": 3,
+      "specialUsed": 0
+    },
+    {
+      "employeeId": "emp_budi",
+      "annual": 12,
+      "annualUsed": 5,
+      "sick": 6,
+      "sickUsed": 2,
+      "special": 3,
+      "specialUsed": 0
+    }
+  ],
+  "payroll": [
+    {
+      "id": "pay_1",
+      "period": "November 2026",
+      "employeeId": "emp_joko",
+      "basic": 9500000,
+      "allowance": 750000,
+      "overtime": 320000,
+      "deduction": 450000,
+      "net": 10120000,
+      "status": "paid"
+    },
+    {
+      "id": "pay_2",
+      "period": "November 2026",
+      "employeeId": "emp_lala",
+      "basic": 15000000,
+      "allowance": 2000000,
+      "overtime": 0,
+      "deduction": 900000,
+      "net": 16100000,
+      "status": "paid"
+    },
+    {
+      "id": "pay_3",
+      "period": "November 2026",
+      "employeeId": "emp_maya",
+      "basic": 30000000,
+      "allowance": 4500000,
+      "overtime": 0,
+      "deduction": 2100000,
+      "net": 32400000,
+      "status": "paid"
+    },
+    {
+      "id": "pay_4",
+      "period": "Desember 2026",
+      "employeeId": "emp_joko",
+      "basic": 9500000,
+      "allowance": 750000,
+      "overtime": 0,
+      "deduction": 450000,
+      "net": 9800000,
+      "status": "draft"
+    },
+    {
+      "id": "pay_5",
+      "period": "Desember 2026",
+      "employeeId": "emp_budi",
+      "basic": 32000000,
+      "allowance": 5000000,
+      "overtime": 0,
+      "deduction": 2400000,
+      "net": 34600000,
+      "status": "draft"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv_1",
+      "employeeId": "emp_lala",
+      "period": "H2 2026",
+      "goal": "Tutup 12 pelanggan baru",
+      "score": 86,
+      "feedback": "Pipeline sehat dan tindak lanjut konsisten.",
+      "reviewer": "Budi Santoso",
+      "status": "completed"
+    },
+    {
+      "id": "rv_2",
+      "employeeId": "emp_dimas",
+      "period": "H2 2026",
+      "goal": "Turunkan lead time pengadaan 10%",
+      "score": 78,
+      "feedback": "Perbandingan pemasok sudah lebih rapi.",
+      "reviewer": "Budi Santoso",
+      "status": "submitted"
+    },
+    {
+      "id": "rv_3",
+      "employeeId": "emp_joko",
+      "period": "H2 2026",
+      "goal": "Selesaikan SOP penerimaan barang",
+      "score": 0,
+      "feedback": "",
+      "reviewer": "Budi Santoso",
+      "status": "draft"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acc_1",
+      "code": "1-1000",
+      "name": "Kas",
+      "category": "Aset lancar",
+      "type": "asset",
+      "openingBalance": 1250000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_2",
+      "code": "1-1100",
+      "name": "Bank BCA Operasional",
+      "category": "Aset lancar",
+      "type": "asset",
+      "parentCode": "1-1000",
+      "openingBalance": 5170000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_3",
+      "code": "1-2000",
+      "name": "Piutang usaha",
+      "category": "Aset lancar",
+      "type": "asset",
+      "openingBalance": 2430000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_4",
+      "code": "1-3000",
+      "name": "Persediaan",
+      "category": "Aset lancar",
+      "type": "asset",
+      "openingBalance": 3752000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_5",
+      "code": "2-1000",
+      "name": "Utang usaha",
+      "category": "Liabilitas",
+      "type": "liability",
+      "openingBalance": 1680000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_6",
+      "code": "3-1000",
+      "name": "Modal disetor",
+      "category": "Ekuitas",
+      "type": "equity",
+      "openingBalance": 8000000000,
+      "status": "active"
+    },
+    {
+      "id": "acc_7",
+      "code": "4-1000",
+      "name": "Pendapatan penjualan",
+      "category": "Pendapatan",
+      "type": "income",
+      "openingBalance": 0,
+      "status": "active"
+    },
+    {
+      "id": "acc_8",
+      "code": "5-1000",
+      "name": "Beban operasional",
+      "category": "Beban",
+      "type": "expense",
+      "openingBalance": 0,
+      "status": "active"
+    },
+    {
+      "id": "acc_9",
+      "code": "5-2000",
+      "name": "Beban gaji",
+      "category": "Beban",
+      "type": "expense",
+      "parentCode": "5-1000",
+      "openingBalance": 0,
+      "status": "active"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_1",
+      "number": "TRX-2026-118",
+      "date": "2026-12-02",
+      "kind": "income",
+      "category": "Penjualan",
+      "method": "Transfer",
+      "description": "Pelunasan PT Mitra Pangan",
+      "amount": 186000000,
+      "status": "posted"
+    },
+    {
+      "id": "tx_2",
+      "number": "TRX-2026-119",
+      "date": "2026-12-03",
+      "kind": "expense",
+      "category": "Operasional",
+      "method": "Transfer",
+      "description": "Sewa gudang Desember",
+      "amount": 75000000,
+      "status": "posted"
+    },
+    {
+      "id": "tx_3",
+      "number": "TRX-2026-120",
+      "date": "2026-12-03",
+      "kind": "transfer",
+      "category": "Kas",
+      "method": "Internal",
+      "description": "Transfer kas ke bank operasional",
+      "amount": 200000000,
+      "status": "posted"
+    },
+    {
+      "id": "tx_4",
+      "number": "TRX-2026-121",
+      "date": "2026-12-04",
+      "kind": "expense",
+      "category": "Perjalanan",
+      "method": "Kartu",
+      "description": "Kunjungan pelanggan Surabaya",
+      "amount": 4850000,
+      "status": "draft",
+      "attachment": "tiket-kai.pdf"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv_1",
+      "number": "INV-2026-214",
+      "party": "PT Mitra Pangan",
+      "kind": "receivable",
+      "date": "2026-11-20",
+      "dueDate": "2026-12-20",
+      "total": 186000000,
+      "paid": 186000000,
+      "status": "paid"
+    },
+    {
+      "id": "inv_2",
+      "number": "INV-2026-221",
+      "party": "CV Surya Retail",
+      "kind": "receivable",
+      "date": "2026-11-28",
+      "dueDate": "2026-12-12",
+      "total": 92500000,
+      "paid": 40000000,
+      "status": "partial"
+    },
+    {
+      "id": "inv_3",
+      "number": "INV-2026-230",
+      "party": "PT Delta Logistik",
+      "kind": "receivable",
+      "date": "2026-10-30",
+      "dueDate": "2026-11-30",
+      "total": 64000000,
+      "paid": 0,
+      "status": "overdue"
+    },
+    {
+      "id": "inv_4",
+      "number": "BILL-2026-088",
+      "party": "PT Kertas Jaya",
+      "kind": "payable",
+      "date": "2026-12-01",
+      "dueDate": "2026-12-31",
+      "total": 128000000,
+      "paid": 0,
+      "status": "sent"
+    },
+    {
+      "id": "inv_5",
+      "number": "BILL-2026-079",
+      "party": "PT Sumber Toner",
+      "kind": "payable",
+      "date": "2026-11-12",
+      "dueDate": "2026-12-12",
+      "total": 46500000,
+      "paid": 46500000,
+      "status": "paid"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp_1",
+      "number": "EXP-2026-054",
+      "employeeId": "emp_joko",
+      "category": "Transport",
+      "departmentId": "dept_ops",
+      "date": "2026-12-02",
+      "amount": 350000,
+      "description": "Ojek untuk pengambilan sampel.",
+      "receipt": "struk-ojek.jpg",
+      "status": "pending"
+    },
+    {
+      "id": "exp_2",
+      "number": "EXP-2026-049",
+      "employeeId": "emp_lala",
+      "category": "Jamuan",
+      "departmentId": "dept_sales",
+      "date": "2026-11-27",
+      "amount": 1250000,
+      "description": "Makan siang bersama prospek.",
+      "receipt": "struk-resto.pdf",
+      "status": "approved"
+    },
+    {
+      "id": "exp_3",
+      "number": "EXP-2026-041",
+      "employeeId": "emp_dimas",
+      "category": "Perlengkapan",
+      "departmentId": "dept_proc",
+      "date": "2026-11-18",
+      "amount": 680000,
+      "description": "Materai dan fotokopi kontrak.",
+      "status": "paid"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "bg_1",
+      "name": "Anggaran perusahaan 2026",
+      "scope": "annual",
+      "owner": "Direksi",
+      "year": 2026,
+      "planned": 22850000000,
+      "actual": 17420000000,
+      "status": "active"
+    },
+    {
+      "id": "bg_2",
+      "name": "Keuangan",
+      "scope": "department",
+      "owner": "Maya Kusuma",
+      "year": 2026,
+      "planned": 2400000000,
+      "actual": 1860000000,
+      "status": "active"
+    },
+    {
+      "id": "bg_3",
+      "name": "Implementasi gudang baru",
+      "scope": "project",
+      "owner": "Budi Santoso",
+      "year": 2026,
+      "planned": 1500000000,
+      "actual": 980000000,
+      "status": "active"
+    },
+    {
+      "id": "bg_4",
+      "name": "Penjualan",
+      "scope": "department",
+      "owner": "Lala Putri",
+      "year": 2026,
+      "planned": 3200000000,
+      "actual": 2740000000,
+      "status": "active"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd_1",
+      "sku": "ATK-A4-001",
+      "name": "Kertas A4 80gsm",
+      "category": "ATK",
+      "unit": "Rim",
+      "cost": 48000,
+      "price": 62000,
+      "reorderPoint": 80,
+      "batch": "BCH-2411",
+      "expiry": "2028-11-01",
+      "status": "active"
+    },
+    {
+      "id": "prd_2",
+      "sku": "IT-TNR-014",
+      "name": "Toner hitam LaserJet",
+      "category": "IT",
+      "unit": "Pcs",
+      "cost": 420000,
+      "price": 560000,
+      "reorderPoint": 20,
+      "serial": "SN-TN-88421",
+      "status": "active"
+    },
+    {
+      "id": "prd_3",
+      "sku": "IT-LTP-220",
+      "name": "Laptop operasional 14 inci",
+      "category": "IT",
+      "unit": "Unit",
+      "cost": 11500000,
+      "price": 13900000,
+      "reorderPoint": 5,
+      "serial": "SN-LT-1902",
+      "status": "active"
+    },
+    {
+      "id": "prd_4",
+      "sku": "OPS-KRS-010",
+      "name": "Kursi kerja ergonomis",
+      "category": "Furnitur",
+      "unit": "Unit",
+      "cost": 1350000,
+      "price": 1850000,
+      "reorderPoint": 10,
+      "status": "active"
+    },
+    {
+      "id": "prd_5",
+      "sku": "PAN-KOP-003",
+      "name": "Kopi biji house blend",
+      "category": "Pantry",
+      "unit": "Kg",
+      "cost": 180000,
+      "price": 240000,
+      "reorderPoint": 15,
+      "batch": "BCH-2512",
+      "expiry": "2027-06-01",
+      "status": "active"
+    },
+    {
+      "id": "prd_6",
+      "sku": "ATK-PEN-008",
+      "name": "Pulpen hitam",
+      "category": "ATK",
+      "unit": "Box",
+      "cost": 35000,
+      "price": 48000,
+      "reorderPoint": 40,
+      "status": "inactive"
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "wh_jkt",
+      "code": "JKT-01",
+      "name": "Gudang Sudirman",
+      "location": "Jakarta Selatan",
+      "manager": "Andi Wijaya",
+      "status": "active"
+    },
+    {
+      "id": "wh_sby",
+      "code": "SBY-01",
+      "name": "Gudang Margomulyo",
+      "location": "Surabaya",
+      "manager": "Andi Wijaya",
+      "status": "active"
+    },
+    {
+      "id": "wh_bdg",
+      "code": "BDG-01",
+      "name": "Gudang Soekarno-Hatta",
+      "location": "Bandung",
+      "manager": "Joko Susilo",
+      "status": "inactive"
+    }
+  ],
+  "stock": [
+    {
+      "id": "stk_1",
+      "productId": "prd_1",
+      "warehouseId": "wh_jkt",
+      "quantity": 42,
+      "location": "Rak A-02"
+    },
+    {
+      "id": "stk_2",
+      "productId": "prd_1",
+      "warehouseId": "wh_sby",
+      "quantity": 120,
+      "location": "Rak B-01"
+    },
+    {
+      "id": "stk_3",
+      "productId": "prd_2",
+      "warehouseId": "wh_jkt",
+      "quantity": 8,
+      "location": "Rak C-04"
+    },
+    {
+      "id": "stk_4",
+      "productId": "prd_3",
+      "warehouseId": "wh_jkt",
+      "quantity": 6,
+      "location": "Brankas IT"
+    },
+    {
+      "id": "stk_5",
+      "productId": "prd_4",
+      "warehouseId": "wh_sby",
+      "quantity": 14,
+      "location": "Zona furnitur"
+    },
+    {
+      "id": "stk_6",
+      "productId": "prd_5",
+      "warehouseId": "wh_jkt",
+      "quantity": 9,
+      "location": "Pantry store"
+    }
+  ],
+  "movements": [
+    {
+      "id": "mv_1",
+      "number": "MOV-2026-301",
+      "date": "2026-12-01",
+      "type": "in",
+      "productId": "prd_1",
+      "quantity": 50,
+      "toWarehouseId": "wh_jkt",
+      "status": "completed",
+      "note": "Penerimaan PO-2026-077"
+    },
+    {
+      "id": "mv_2",
+      "number": "MOV-2026-308",
+      "date": "2026-12-03",
+      "type": "out",
+      "productId": "prd_2",
+      "quantity": 4,
+      "fromWarehouseId": "wh_jkt",
+      "status": "completed",
+      "note": "Pengiriman SO-2026-188"
+    },
+    {
+      "id": "mv_3",
+      "number": "MOV-2026-312",
+      "date": "2026-12-04",
+      "type": "transfer",
+      "productId": "prd_4",
+      "quantity": 6,
+      "fromWarehouseId": "wh_jkt",
+      "toWarehouseId": "wh_sby",
+      "status": "in_transit",
+      "note": "Permintaan cabang Surabaya"
+    },
+    {
+      "id": "mv_4",
+      "number": "MOV-2026-299",
+      "date": "2026-11-28",
+      "type": "adjustment",
+      "productId": "prd_5",
+      "quantity": -2,
+      "fromWarehouseId": "wh_jkt",
+      "status": "completed",
+      "note": "Selisih opname"
+    },
+    {
+      "id": "mv_5",
+      "number": "MOV-2026-290",
+      "date": "2026-11-21",
+      "type": "return",
+      "productId": "prd_2",
+      "quantity": 1,
+      "toWarehouseId": "wh_jkt",
+      "status": "completed",
+      "note": "Retur pelanggan"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup_1",
+      "name": "PT Kertas Jaya",
+      "category": "ATK",
+      "email": "sales@kertasjaya.co.id",
+      "phone": "021-5550101",
+      "city": "Bekasi",
+      "rating": 4.6,
+      "status": "active"
+    },
+    {
+      "id": "sup_2",
+      "name": "PT Sumber Toner",
+      "category": "IT",
+      "email": "halo@sumbertoner.co.id",
+      "phone": "021-5550188",
+      "city": "Jakarta",
+      "rating": 4.2,
+      "status": "active"
+    },
+    {
+      "id": "sup_3",
+      "name": "CV Mekar Furnitur",
+      "category": "Furnitur",
+      "email": "order@mekarfurnitur.id",
+      "phone": "022-4201188",
+      "city": "Bandung",
+      "rating": 3.9,
+      "status": "active"
+    },
+    {
+      "id": "sup_4",
+      "name": "UD Kopi Nusa",
+      "category": "Pantry",
+      "email": "admin@kopinusa.id",
+      "phone": "031-998812",
+      "city": "Malang",
+      "rating": 4.8,
+      "status": "inactive"
+    }
+  ],
+  "purchaseRequests": [
+    {
+      "id": "pr_1",
+      "requestNumber": "PR-2026-118",
+      "requesterId": "emp_andi",
+      "departmentId": "dept_gudang",
+      "requestDate": "2026-12-02",
+      "requiredDate": "2026-12-18",
+      "items": [
+        {
+          "name": "Kertas A4 80gsm",
+          "quantity": 100,
+          "estimate": 4800000
+        }
+      ],
+      "estimatedTotal": 4800000,
+      "justification": "Stok Jakarta di bawah titik pemesanan ulang.",
+      "status": "pending",
+      "createdAt": "2026-12-02T02:00:00.000Z",
+      "updatedAt": "2026-12-02T02:00:00.000Z"
+    },
+    {
+      "id": "pr_2",
+      "requestNumber": "PR-2026-109",
+      "requesterId": "emp_dimas",
+      "departmentId": "dept_proc",
+      "requestDate": "2026-11-20",
+      "requiredDate": "2026-12-05",
+      "items": [
+        {
+          "name": "Laptop operasional 14 inci",
+          "quantity": 3,
+          "estimate": 34500000
+        }
+      ],
+      "estimatedTotal": 34500000,
+      "justification": "Penggantian perangkat tim proyek.",
+      "status": "approved",
+      "createdAt": "2026-11-20T02:00:00.000Z",
+      "updatedAt": "2026-11-25T02:00:00.000Z"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "qt_1",
+      "rfq": "RFQ-2026-044",
+      "supplierId": "sup_1",
+      "item": "Kertas A4 80gsm",
+      "amount": 4650000,
+      "leadDays": 5,
+      "status": "open"
+    },
+    {
+      "id": "qt_2",
+      "rfq": "RFQ-2026-044",
+      "supplierId": "sup_3",
+      "item": "Kertas A4 80gsm",
+      "amount": 4920000,
+      "leadDays": 8,
+      "status": "open"
+    },
+    {
+      "id": "qt_3",
+      "rfq": "RFQ-2026-039",
+      "supplierId": "sup_2",
+      "item": "Toner hitam",
+      "amount": 8200000,
+      "leadDays": 3,
+      "status": "selected"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "po_1",
+      "number": "PO-2026-077",
+      "supplierId": "sup_1",
+      "requestId": "pr_2",
+      "date": "2026-11-26",
+      "total": 34200000,
+      "status": "partial"
+    },
+    {
+      "id": "po_2",
+      "number": "PO-2026-081",
+      "supplierId": "sup_2",
+      "date": "2026-12-01",
+      "total": 8200000,
+      "status": "sent"
+    },
+    {
+      "id": "po_3",
+      "number": "PO-2026-070",
+      "supplierId": "sup_3",
+      "date": "2026-11-10",
+      "total": 18500000,
+      "status": "completed"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "gr_1",
+      "number": "GR-2026-055",
+      "orderId": "po_1",
+      "date": "2026-12-01",
+      "warehouseId": "wh_jkt",
+      "status": "partial",
+      "note": "2 dari 3 laptop diterima."
+    },
+    {
+      "id": "gr_2",
+      "number": "GR-2026-049",
+      "orderId": "po_3",
+      "date": "2026-11-18",
+      "warehouseId": "wh_sby",
+      "status": "received",
+      "note": "Kursi lengkap."
+    }
+  ],
+  "customers": [
+    {
+      "id": "cus_1",
+      "name": "PT Mitra Pangan",
+      "industry": "F&B",
+      "email": "procurement@mitrapangan.co.id",
+      "phone": "021-7771001",
+      "city": "Jakarta",
+      "owner": "Lala Putri",
+      "status": "active"
+    },
+    {
+      "id": "cus_2",
+      "name": "CV Surya Retail",
+      "industry": "Ritel",
+      "email": "beli@suryaretail.id",
+      "phone": "031-7002211",
+      "city": "Surabaya",
+      "owner": "Lala Putri",
+      "status": "active"
+    },
+    {
+      "id": "cus_3",
+      "name": "PT Delta Logistik",
+      "industry": "Logistik",
+      "email": "ap@deltalogistik.co.id",
+      "phone": "022-860110",
+      "city": "Bandung",
+      "owner": "Lala Putri",
+      "status": "active"
+    },
+    {
+      "id": "cus_4",
+      "name": "Yayasan Cahaya Ilmu",
+      "industry": "Pendidikan",
+      "email": "admin@cahayailmu.or.id",
+      "phone": "021-290018",
+      "city": "Depok",
+      "owner": "Lala Putri",
+      "status": "inactive"
+    }
+  ],
+  "leads": [
+    {
+      "id": "ld_1",
+      "name": "Raka Pratama",
+      "company": "PT Biru Langit",
+      "owner": "Lala Putri",
+      "value": 120000000,
+      "stage": "proposal",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "ld_2",
+      "name": "Sinta Dewi",
+      "company": "Klinik Sehat",
+      "owner": "Lala Putri",
+      "value": 45000000,
+      "stage": "qualified",
+      "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "ld_3",
+      "name": "Agus Salim",
+      "company": "CV Tunas",
+      "owner": "Lala Putri",
+      "value": 18000000,
+      "stage": "new",
+      "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "ld_4",
+      "name": "Maya Indah",
+      "company": "Hotel Senja",
+      "owner": "Lala Putri",
+      "value": 86000000,
+      "stage": "negotiation",
+      "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "ld_5",
+      "name": "Fajar",
+      "company": "PT Aruna",
+      "owner": "Lala Putri",
+      "value": 210000000,
+      "stage": "won",
+      "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "ld_6",
+      "name": "Dian",
+      "company": "Toko Lima",
+      "owner": "Lala Putri",
+      "value": 12000000,
+      "stage": "lost",
+      "updatedAt": "2026-11-22"
+    }
+  ],
+  "salesQuotes": [
+    {
+      "id": "sq_1",
+      "number": "QT-2026-310",
+      "customerId": "cus_2",
+      "date": "2026-12-01",
+      "validUntil": "2026-12-15",
+      "total": 92500000,
+      "status": "sent"
+    },
+    {
+      "id": "sq_2",
+      "number": "QT-2026-301",
+      "customerId": "cus_1",
+      "date": "2026-11-12",
+      "validUntil": "2026-11-30",
+      "total": 186000000,
+      "status": "accepted"
+    },
+    {
+      "id": "sq_3",
+      "number": "QT-2026-288",
+      "customerId": "cus_4",
+      "date": "2026-11-02",
+      "validUntil": "2026-11-16",
+      "total": 22000000,
+      "status": "rejected"
+    }
+  ],
+  "salesOrders": [
+    {
+      "id": "so_1",
+      "number": "SO-2026-188",
+      "customerId": "cus_1",
+      "quoteId": "sq_2",
+      "date": "2026-11-18",
+      "total": 186000000,
+      "status": "paid"
+    },
+    {
+      "id": "so_2",
+      "number": "SO-2026-194",
+      "customerId": "cus_2",
+      "date": "2026-12-03",
+      "total": 92500000,
+      "status": "prepared"
+    },
+    {
+      "id": "so_3",
+      "number": "SO-2026-176",
+      "customerId": "cus_3",
+      "date": "2026-10-28",
+      "total": 64000000,
+      "status": "invoiced"
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj_1",
+      "code": "PRJ-014",
+      "name": "Gudang baru Margomulyo",
+      "client": "Internal",
+      "manager": "Budi Santoso",
+      "startDate": "2026-08-01",
+      "endDate": "2026-12-31",
+      "budget": 1500000000,
+      "spent": 980000000,
+      "progress": 72,
+      "status": "active"
+    },
+    {
+      "id": "prj_2",
+      "code": "PRJ-018",
+      "name": "Implementasi CRM penjualan",
+      "client": "Internal",
+      "manager": "Aditya Pratama",
+      "startDate": "2026-10-01",
+      "endDate": "2027-02-28",
+      "budget": 640000000,
+      "spent": 210000000,
+      "progress": 38,
+      "status": "active"
+    },
+    {
+      "id": "prj_3",
+      "code": "PRJ-009",
+      "name": "Renovasi pantry kantor",
+      "client": "Internal",
+      "manager": "Rina Hartati",
+      "startDate": "2026-05-01",
+      "endDate": "2026-09-30",
+      "budget": 180000000,
+      "spent": 176000000,
+      "progress": 100,
+      "status": "completed"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tk_1",
+      "projectId": "prj_1",
+      "title": "Finalisasi layout rak",
+      "assignee": "Andi Wijaya",
+      "dueDate": "2026-12-10",
+      "status": "in_progress"
+    },
+    {
+      "id": "tk_2",
+      "projectId": "prj_1",
+      "title": "Uji penerimaan barang",
+      "assignee": "Joko Susilo",
+      "dueDate": "2026-12-18",
+      "status": "todo"
+    },
+    {
+      "id": "tk_3",
+      "projectId": "prj_1",
+      "title": "Review anggaran fase 2",
+      "assignee": "Maya Kusuma",
+      "dueDate": "2026-12-08",
+      "status": "in_review"
+    },
+    {
+      "id": "tk_4",
+      "projectId": "prj_2",
+      "title": "Pemetaan pipeline",
+      "assignee": "Lala Putri",
+      "dueDate": "2026-12-12",
+      "status": "completed"
+    },
+    {
+      "id": "tk_5",
+      "projectId": "prj_2",
+      "title": "Form penawaran",
+      "assignee": "Aditya Pratama",
+      "dueDate": "2026-12-20",
+      "status": "in_progress"
+    },
+    {
+      "id": "tk_6",
+      "projectId": "prj_2",
+      "title": "Migrasi kontak lama",
+      "assignee": "Hendra Lesmana",
+      "dueDate": "2026-12-28",
+      "status": "todo"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms_1",
+      "projectId": "prj_1",
+      "name": "Izin gudang terbit",
+      "date": "2026-09-15",
+      "done": true
+    },
+    {
+      "id": "ms_2",
+      "projectId": "prj_1",
+      "name": "Rak terpasang",
+      "date": "2026-12-20",
+      "done": false
+    },
+    {
+      "id": "ms_3",
+      "projectId": "prj_2",
+      "name": "UAT penjualan",
+      "date": "2027-01-20",
+      "done": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "ast_1",
+      "code": "AST-IT-014",
+      "name": "Laptop Aditya",
+      "category": "TI",
+      "location": "Lantai 12",
+      "assignee": "Aditya Pratama",
+      "acquiredAt": "2024-02-01",
+      "cost": 18500000,
+      "condition": "good",
+      "status": "assigned"
+    },
+    {
+      "id": "ast_2",
+      "code": "AST-OF-033",
+      "name": "Mesin fotokopi",
+      "category": "Kantor",
+      "location": "Lantai 8",
+      "acquiredAt": "2022-06-12",
+      "cost": 42000000,
+      "condition": "fair",
+      "status": "available"
+    },
+    {
+      "id": "ast_3",
+      "code": "AST-WH-008",
+      "name": "Forklift elektrik",
+      "category": "Gudang",
+      "location": "Gudang Sudirman",
+      "assignee": "Andi Wijaya",
+      "acquiredAt": "2023-01-20",
+      "cost": 165000000,
+      "condition": "good",
+      "status": "maintenance"
+    },
+    {
+      "id": "ast_4",
+      "code": "AST-OF-002",
+      "name": "Meja rapat lama",
+      "category": "Furnitur",
+      "location": "Arsip",
+      "acquiredAt": "2016-04-01",
+      "cost": 8000000,
+      "condition": "poor",
+      "status": "retired"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_1",
+      "name": "Akta pendirian.pdf",
+      "folder": "Legal",
+      "category": "legal",
+      "version": "1.0",
+      "owner": "Sari Wulandari",
+      "updatedAt": "2024-01-12",
+      "downloads": 6
+    },
+    {
+      "id": "doc_2",
+      "name": "Kontrak sewa Sudirman.pdf",
+      "folder": "Kontrak",
+      "category": "contract",
+      "version": "3.2",
+      "owner": "Maya Kusuma",
+      "updatedAt": "2026-01-08",
+      "expiresAt": "2027-01-07",
+      "downloads": 11
+    },
+    {
+      "id": "doc_3",
+      "name": "Kebijakan cuti.docx",
+      "folder": "SDM",
+      "category": "employee",
+      "version": "2.1",
+      "owner": "Rina Hartati",
+      "updatedAt": "2026-03-02",
+      "downloads": 24
+    },
+    {
+      "id": "doc_4",
+      "name": "PO-2026-077.pdf",
+      "folder": "Pengadaan",
+      "category": "procurement",
+      "version": "1.0",
+      "owner": "Dimas Nugroho",
+      "updatedAt": "2026-11-26",
+      "downloads": 4
+    },
+    {
+      "id": "doc_5",
+      "name": "Laporan laba rugi Nov.pdf",
+      "folder": "Keuangan",
+      "category": "finance",
+      "version": "1.0",
+      "owner": "Maya Kusuma",
+      "updatedAt": "2026-12-01",
+      "downloads": 9
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_leave",
+      "name": "Persetujuan cuti",
+      "module": "SDM",
+      "steps": [
+        {
+          "id": "s1",
+          "role": "manager",
+          "name": "Manajer"
+        },
+        {
+          "id": "s2",
+          "role": "hr",
+          "name": "SDM"
+        }
+      ]
+    },
+    {
+      "id": "wf_expense",
+      "name": "Klaim biaya",
+      "module": "Keuangan",
+      "steps": [
+        {
+          "id": "s1",
+          "role": "manager",
+          "name": "Manajer"
+        },
+        {
+          "id": "s2",
+          "role": "finance",
+          "name": "Keuangan"
+        }
+      ]
+    },
+    {
+      "id": "wf_purchase",
+      "name": "Permintaan pembelian",
+      "module": "Pengadaan",
+      "steps": [
+        {
+          "id": "s1",
+          "role": "manager",
+          "name": "Manajer"
+        },
+        {
+          "id": "s2",
+          "role": "finance",
+          "name": "Keuangan"
+        },
+        {
+          "id": "s3",
+          "role": "director",
+          "name": "Direktur"
+        }
+      ]
+    },
+    {
+      "id": "wf_transfer",
+      "name": "Transfer stok",
+      "module": "Inventaris",
+      "steps": [
+        {
+          "id": "s1",
+          "role": "warehouse",
+          "name": "Kepala gudang"
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "ap_1",
+      "title": "Cuti tahunan Joko Susilo",
+      "module": "SDM",
+      "workflowId": "wf_leave",
+      "type": "leave",
+      "entityId": "lv_1",
+      "requesterName": "Joko Susilo",
+      "summary": "2 hari, 15–16 Des 2026. Acara keluarga di Bandung.",
+      "status": "pending",
+      "currentStep": 0,
+      "submittedAt": "2026-12-02T03:12:00.000Z",
+      "href": "/hr/leave",
+      "timeline": [
+        {
+          "id": "t1",
+          "actor": "Joko Susilo",
+          "action": "Mengajukan",
+          "at": "2026-12-02T03:12:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ap_2",
+      "title": "Klaim transport Joko Susilo",
+      "module": "Keuangan",
+      "workflowId": "wf_expense",
+      "type": "expense",
+      "entityId": "exp_1",
+      "requesterName": "Joko Susilo",
+      "amount": 350000,
+      "summary": "Ojek pengambilan sampel, struk terlampir.",
+      "status": "pending",
+      "currentStep": 0,
+      "submittedAt": "2026-12-02T08:00:00.000Z",
+      "href": "/finance/expenses",
+      "timeline": [
+        {
+          "id": "t1",
+          "actor": "Joko Susilo",
+          "action": "Mengajukan",
+          "at": "2026-12-02T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ap_3",
+      "title": "Pembelian kertas A4",
+      "module": "Pengadaan",
+      "workflowId": "wf_purchase",
+      "type": "purchase",
+      "entityId": "pr_1",
+      "requesterName": "Andi Wijaya",
+      "amount": 4800000,
+      "summary": "100 rim untuk Gudang Sudirman. Stok di bawah reorder point.",
+      "status": "pending",
+      "currentStep": 1,
+      "submittedAt": "2026-12-02T02:20:00.000Z",
+      "href": "/procurement/requests",
+      "timeline": [
+        {
+          "id": "t1",
+          "actor": "Andi Wijaya",
+          "action": "Mengajukan",
+          "at": "2026-12-02T02:20:00.000Z"
+        },
+        {
+          "id": "t2",
+          "actor": "Budi Santoso",
+          "action": "Menyetujui",
+          "note": "Kebutuhan operasional valid.",
+          "at": "2026-12-03T01:10:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ap_4",
+      "title": "Transfer kursi ke Surabaya",
+      "module": "Inventaris",
+      "workflowId": "wf_transfer",
+      "type": "transfer",
+      "entityId": "mv_3",
+      "requesterName": "Andi Wijaya",
+      "summary": "6 unit dari Jakarta menuju Margomulyo.",
+      "status": "approved",
+      "currentStep": 1,
+      "submittedAt": "2026-12-04T01:00:00.000Z",
+      "href": "/inventory/movements",
+      "timeline": [
+        {
+          "id": "t1",
+          "actor": "Andi Wijaya",
+          "action": "Mengajukan",
+          "at": "2026-12-04T01:00:00.000Z"
+        },
+        {
+          "id": "t2",
+          "actor": "Andi Wijaya",
+          "action": "Menyetujui",
+          "at": "2026-12-04T01:20:00.000Z"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt_1",
+      "category": "approval",
+      "title": "Cuti menunggu tinjauan",
+      "body": "Joko Susilo mengajukan cuti 2 hari.",
+      "href": "/approvals",
+      "read": false,
+      "createdAt": "2026-12-02T03:12:00.000Z"
+    },
+    {
+      "id": "nt_2",
+      "category": "inventory",
+      "title": "Stok toner menipis",
+      "body": "Toner hitam di Gudang Sudirman tersisa 8 pcs.",
+      "href": "/inventory/stock",
+      "read": false,
+      "createdAt": "2026-12-03T06:00:00.000Z"
+    },
+    {
+      "id": "nt_3",
+      "category": "finance",
+      "title": "Tagihan jatuh tempo",
+      "body": "INV-2026-230 PT Delta Logistik sudah lewat jatuh tempo.",
+      "href": "/finance/invoices",
+      "read": false,
+      "createdAt": "2026-12-01T01:00:00.000Z"
+    },
+    {
+      "id": "nt_4",
+      "category": "procurement",
+      "title": "PO terkirim ke pemasok",
+      "body": "PO-2026-081 menunggu pengiriman.",
+      "href": "/procurement/orders",
+      "read": true,
+      "createdAt": "2026-12-01T04:00:00.000Z"
+    },
+    {
+      "id": "nt_5",
+      "category": "sales",
+      "title": "Penawaran dikirim",
+      "body": "QT-2026-310 untuk CV Surya Retail.",
+      "href": "/sales/quotations",
+      "read": true,
+      "createdAt": "2026-12-01T07:00:00.000Z"
+    },
+    {
+      "id": "nt_6",
+      "category": "project",
+      "title": "Tugas mendekati tenggat",
+      "body": "Review anggaran fase 2 jatuh tempo 8 Des.",
+      "href": "/projects/prj_1",
+      "read": false,
+      "createdAt": "2026-12-04T00:30:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "ac_1",
+      "actor": "Lala Putri",
+      "action": "Membuat penawaran",
+      "module": "Penjualan",
+      "target": "QT-2026-310",
+      "description": "Penawaran CV Surya Retail sebesar Rp92.500.000.",
+      "at": "2026-12-01T07:00:00.000Z"
+    },
+    {
+      "id": "ac_2",
+      "actor": "Maya Kusuma",
+      "action": "Mencatat pelunasan",
+      "module": "Keuangan",
+      "target": "INV-2026-214",
+      "description": "Piutang PT Mitra Pangan lunas.",
+      "at": "2026-12-02T04:10:00.000Z"
+    },
+    {
+      "id": "ac_3",
+      "actor": "Budi Santoso",
+      "action": "Menyetujui permintaan",
+      "module": "Pengadaan",
+      "target": "PR-2026-118",
+      "description": "Langkah manajer selesai, menunggu keuangan.",
+      "at": "2026-12-03T01:10:00.000Z"
+    },
+    {
+      "id": "ac_4",
+      "actor": "Andi Wijaya",
+      "action": "Memulai transfer",
+      "module": "Inventaris",
+      "target": "MOV-2026-312",
+      "description": "6 kursi dalam perjalanan ke Surabaya.",
+      "at": "2026-12-04T01:20:00.000Z"
+    },
+    {
+      "id": "ac_5",
+      "actor": "Rina Hartati",
+      "action": "Memperbarui kebijakan",
+      "module": "Dokumen",
+      "target": "Kebijakan cuti.docx",
+      "description": "Versi 2.1 diterbitkan.",
+      "at": "2026-03-02T02:00:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr_aditya",
+      "employeeId": "emp_aditya",
+      "name": "Aditya Pratama",
+      "email": "aditya@sinarnusantara.co.id",
+      "role": "super_admin",
+      "department": "Teknologi",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_sari",
+      "employeeId": "emp_sari",
+      "name": "Sari Wulandari",
+      "email": "sari@sinarnusantara.co.id",
+      "role": "director",
+      "department": "Direksi",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_budi",
+      "employeeId": "emp_budi",
+      "name": "Budi Santoso",
+      "email": "budi@sinarnusantara.co.id",
+      "role": "manager",
+      "department": "Operasional",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_maya",
+      "employeeId": "emp_maya",
+      "name": "Maya Kusuma",
+      "email": "maya@sinarnusantara.co.id",
+      "role": "finance",
+      "department": "Keuangan",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_rina",
+      "employeeId": "emp_rina",
+      "name": "Rina Hartati",
+      "email": "rina@sinarnusantara.co.id",
+      "role": "hr",
+      "department": "SDM",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_dimas",
+      "employeeId": "emp_dimas",
+      "name": "Dimas Nugroho",
+      "email": "dimas@sinarnusantara.co.id",
+      "role": "procurement",
+      "department": "Pengadaan",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_andi",
+      "employeeId": "emp_andi",
+      "name": "Andi Wijaya",
+      "email": "andi@sinarnusantara.co.id",
+      "role": "warehouse",
+      "department": "Gudang",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_lala",
+      "employeeId": "emp_lala",
+      "name": "Lala Putri",
+      "email": "lala@sinarnusantara.co.id",
+      "role": "sales",
+      "department": "Penjualan",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_joko",
+      "employeeId": "emp_joko",
+      "name": "Joko Susilo",
+      "email": "joko@sinarnusantara.co.id",
+      "role": "employee",
+      "department": "Operasional",
+      "status": "active",
+      "password": "demo123"
+    },
+    {
+      "id": "usr_hendra",
+      "employeeId": "emp_hendra",
+      "name": "Hendra Lesmana",
+      "email": "hendra@sinarnusantara.co.id",
+      "role": "auditor",
+      "department": "Keuangan",
+      "status": "active",
+      "password": "demo123"
+    }
+  ],
+  "permissions": {
+    "super_admin": {
+      "dashboard": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "hr": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "finance": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "inventory": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "procurement": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "sales": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "projects": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "assets": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "documents": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "approvals": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "reports": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "settings": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ]
+    },
+    "director": {
+      "dashboard": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "hr": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "finance": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "inventory": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "procurement": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "sales": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "projects": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "assets": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "documents": [
+        "view",
+        "export"
+      ],
+      "approvals": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ],
+      "settings": [
+        "view"
+      ]
+    },
+    "manager": {
+      "dashboard": [
+        "view"
+      ],
+      "hr": [
+        "view",
+        "create",
+        "update",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "projects": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "export"
+      ],
+      "documents": [
+        "view",
+        "create"
+      ],
+      "approvals": [
+        "view",
+        "create",
+        "approve",
+        "reject"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ]
+    },
+    "finance": {
+      "dashboard": [
+        "view",
+        "export"
+      ],
+      "finance": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "procurement": [
+        "view",
+        "approve",
+        "export"
+      ],
+      "approvals": [
+        "view",
+        "approve",
+        "reject",
+        "export"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ],
+      "documents": [
+        "view",
+        "create"
+      ]
+    },
+    "hr": {
+      "dashboard": [
+        "view"
+      ],
+      "hr": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "approvals": [
+        "view",
+        "approve",
+        "reject"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ],
+      "documents": [
+        "view",
+        "create",
+        "update"
+      ],
+      "settings": [
+        "view"
+      ]
+    },
+    "procurement": {
+      "dashboard": [
+        "view"
+      ],
+      "procurement": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "inventory": [
+        "view"
+      ],
+      "approvals": [
+        "view",
+        "create"
+      ],
+      "documents": [
+        "view",
+        "create"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ]
+    },
+    "warehouse": {
+      "dashboard": [
+        "view"
+      ],
+      "inventory": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "procurement": [
+        "view",
+        "update"
+      ],
+      "documents": [
+        "view"
+      ]
+    },
+    "sales": {
+      "dashboard": [
+        "view"
+      ],
+      "sales": [
+        "view",
+        "create",
+        "update",
+        "delete",
+        "approve",
+        "reject",
+        "export",
+        "manage"
+      ],
+      "finance": [
+        "view"
+      ],
+      "documents": [
+        "view",
+        "create"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ]
+    },
+    "employee": {
+      "dashboard": [
+        "view"
+      ],
+      "hr": [
+        "view",
+        "create"
+      ],
+      "approvals": [
+        "view",
+        "create"
+      ],
+      "documents": [
+        "view"
+      ]
+    },
+    "auditor": {
+      "dashboard": [
+        "view",
+        "export"
+      ],
+      "hr": [
+        "view",
+        "export"
+      ],
+      "finance": [
+        "view",
+        "export"
+      ],
+      "inventory": [
+        "view",
+        "export"
+      ],
+      "procurement": [
+        "view",
+        "export"
+      ],
+      "sales": [
+        "view",
+        "export"
+      ],
+      "projects": [
+        "view",
+        "export"
+      ],
+      "assets": [
+        "view",
+        "export"
+      ],
+      "documents": [
+        "view",
+        "export"
+      ],
+      "approvals": [
+        "view",
+        "export"
+      ],
+      "reports": [
+        "view",
+        "export"
+      ],
+      "settings": [
+        "view"
+      ]
+    }
+  },
+  "preferences": {
+    "fiscalYearStart": 1,
+    "emailApprovals": true,
+    "emailHr": true,
+    "compactTables": false
+  },
+  "charts": {
+    "series": {
+      "month": [
+        {
+          "label": "Jan",
+          "expenses": 210,
+          "revenue": 280
+        },
+        {
+          "label": "Feb",
+          "expenses": 160,
+          "revenue": 240
+        },
+        {
+          "label": "Mar",
+          "expenses": 250,
+          "revenue": 310
+        },
+        {
+          "label": "Apr",
+          "expenses": 180,
+          "revenue": 260
+        },
+        {
+          "label": "Mei",
+          "expenses": 300,
+          "revenue": 340
+        },
+        {
+          "label": "Jun",
+          "expenses": 220,
+          "revenue": 290
+        },
+        {
+          "label": "Jul",
+          "expenses": 140,
+          "revenue": 230
+        },
+        {
+          "label": "Agu",
+          "expenses": 210,
+          "revenue": 300
+        },
+        {
+          "label": "Sep",
+          "expenses": 90,
+          "revenue": 180
+        },
+        {
+          "label": "Okt",
+          "expenses": 260,
+          "revenue": 320
+        },
+        {
+          "label": "Nov",
+          "expenses": 240,
+          "revenue": 360
+        },
+        {
+          "label": "Des",
+          "expenses": 190,
+          "revenue": 270
+        }
+      ],
+      "quarter": [
+        {
+          "label": "Q1",
+          "expenses": 620,
+          "revenue": 830
+        },
+        {
+          "label": "Q2",
+          "expenses": 700,
+          "revenue": 890
+        },
+        {
+          "label": "Q3",
+          "expenses": 440,
+          "revenue": 710
+        },
+        {
+          "label": "Q4",
+          "expenses": 690,
+          "revenue": 950
+        }
+      ],
+      "year": [
+        {
+          "label": "2024",
+          "expenses": 2100,
+          "revenue": 2600
+        },
+        {
+          "label": "2025",
+          "expenses": 2340,
+          "revenue": 3010
+        },
+        {
+          "label": "2026",
+          "expenses": 2450,
+          "revenue": 3380
+        }
+      ]
+    },
+    "channels": [
+      {
+        "name": "Shopee",
+        "share": 40,
+        "value": 5950,
+        "color": "#2563EB"
+      },
+      {
+        "name": "Tokopedia",
+        "share": 30,
+        "value": 4460,
+        "color": "#94A3B8"
+      },
+      {
+        "name": "TikTok Shop",
+        "share": 20,
+        "value": 2970,
+        "color": "#CBD5E1"
+      },
+      {
+        "name": "Offline",
+        "share": 10,
+        "value": 1487,
+        "color": "#E2E8F0"
+      }
+    ],
+    "heat": [
+      1,
+      2,
+      3,
+      2,
+      4,
+      3,
+      1,
+      2,
+      4,
+      5,
+      3,
+      2,
+      1,
+      3,
+      4,
+      2,
+      5,
+      4,
+      3,
+      2,
+      2,
+      3,
+      4,
+      5,
+      3,
+      2,
+      1,
+      2
+    ],
+    "orders": 14867
+  }
+}

@@ -1,19 +1,31 @@
 "use client";
 
 import * as React from "react";
+
 import { Button } from "@/components/ui/button";
+
 import { Input } from "@/components/ui/input";
+
 import { Textarea } from "@/components/ui/textarea";
+
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+
 import { ACTION_LABEL, ALL_ACTIONS, MODULES, ROLE_LABEL, ROLE_SUMMARY } from "@/lib/permissions";
+
 import { exportCsv, exportExcel } from "@/lib/export";
+
 import { formatDate, formatDateTime, formatIdr, uid } from "@/lib/format";
+
 import { useSession } from "@/context/session.context";
+
 import { useWorkspace } from "@/context/workspace.context";
+
 import { useCache } from "@/hooks/cache";
+
 import { DataTable } from "@/components/erp/data-table";
+
 import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
-import type { Action, Asset, DocumentItem, ModuleId, RoleId } from "@/types/erp";
+
 import { cn } from "@/lib/utils";
 
 const docLabels: Record<DocumentItem["category"], string> = {
@@ -311,18 +323,22 @@ export function UsersPage() {
         { id: "name", header: "Nama", cell: (row) => row.name },
         { id: "email", header: "Email", cell: (row) => row.email },
         { id: "dept", header: "Departemen", cell: (row) => row.department },
-        { id: "role", header: "Peran", cell: (row) => can("settings", "manage") ? (
-          <select className={controlClass} value={row.role} aria-label={`Peran ${row.name}`} onChange={(event) => setUserRole(row.id, event.target.value as RoleId)}>
-            {(Object.keys(ROLE_LABEL) as RoleId[]).map((role) => <option key={role} value={role}>{ROLE_LABEL[role]}</option>)}
-          </select>
-        ) : ROLE_LABEL[row.role] },
-        { id: "status", header: "Status", cell: (row) => can("settings", "manage") ? (
-          <select className={controlClass} value={row.status} aria-label={`Status ${row.name}`} onChange={(event) => setUserStatus(row.id, event.target.value as typeof row.status)}>
-            <option value="active">Aktif</option>
-            <option value="invited">Diundang</option>
-            <option value="disabled">Nonaktif</option>
-          </select>
-        ) : <StatusBadge value={row.status} /> },
+        {
+          id: "role", header: "Peran", cell: (row) => can("settings", "manage") ? (
+            <select className={controlClass} value={row.role} aria-label={`Peran ${row.name}`} onChange={(event) => setUserRole(row.id, event.target.value as RoleId)}>
+              {(Object.keys(ROLE_LABEL) as RoleId[]).map((role) => <option key={role} value={role}>{ROLE_LABEL[role]}</option>)}
+            </select>
+          ) : ROLE_LABEL[row.role]
+        },
+        {
+          id: "status", header: "Status", cell: (row) => can("settings", "manage") ? (
+            <select className={controlClass} value={row.status} aria-label={`Status ${row.name}`} onChange={(event) => setUserStatus(row.id, event.target.value as typeof row.status)}>
+              <option value="active">Aktif</option>
+              <option value="invited">Diundang</option>
+              <option value="disabled">Nonaktif</option>
+            </select>
+          ) : <StatusBadge value={row.status} />
+        },
       ]}
     />
   );

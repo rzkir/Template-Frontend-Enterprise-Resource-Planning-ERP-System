@@ -21,7 +21,6 @@ import {
   Wallet,
   Warehouse,
 } from "lucide-react";
-import type { ModuleId } from "@/types/erp";
 
 export type NavItem = {
   href: string;

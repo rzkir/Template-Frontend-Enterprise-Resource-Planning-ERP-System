@@ -10,7 +10,6 @@ import { useWorkspace } from "@/context/workspace.context";
 import { DataTable } from "@/components/erp/data-table";
 import { useHeading } from "@/components/erp/shell";
 import { Field, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
-import type { Project, Task } from "@/types/erp";
 import { cn } from "@/lib/utils";
 
 const taskStatuses: { id: Task["status"]; label: string }[] = [
@@ -131,11 +130,13 @@ export function ProjectDetailPage({ id }: { id: string }) {
             { id: "title", header: "Tugas", cell: (row) => row.title },
             { id: "who", header: "Pelaksana", cell: (row) => row.assignee },
             { id: "due", header: "Jatuh tempo", cell: (row) => formatDate(row.dueDate) },
-            { id: "status", header: "Status", cell: (row) => (
-              <select className={controlClass} value={row.status} aria-label={`Status ${row.title}`} onChange={(event) => moveTask(row.id, event.target.value as Task["status"])}>
-                {taskStatuses.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-              </select>
-            ) },
+            {
+              id: "status", header: "Status", cell: (row) => (
+                <select className={controlClass} value={row.status} aria-label={`Status ${row.title}`} onChange={(event) => moveTask(row.id, event.target.value as Task["status"])}>
+                  {taskStatuses.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                </select>
+              )
+            },
           ]}
         />
       ) : null}

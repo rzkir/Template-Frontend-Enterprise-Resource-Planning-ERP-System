@@ -13,48 +13,14 @@ import { useSession } from "@/context/session.context";
 import { useCache } from "@/hooks/cache";
 import { IllustrativeNote, KpiCard, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
+import dummy from "@/constants/data.json";
 
 const chartConfig = {
   expenses: { label: "Pengeluaran", color: "#93c5fd" },
   revenue: { label: "Pendapatan", color: "#2563eb" },
 } satisfies ChartConfig;
 
-const series = {
-  month: [
-    { label: "Jan", expenses: 210, revenue: 280 },
-    { label: "Feb", expenses: 160, revenue: 240 },
-    { label: "Mar", expenses: 250, revenue: 310 },
-    { label: "Apr", expenses: 180, revenue: 260 },
-    { label: "Mei", expenses: 300, revenue: 340 },
-    { label: "Jun", expenses: 220, revenue: 290 },
-    { label: "Jul", expenses: 140, revenue: 230 },
-    { label: "Agu", expenses: 210, revenue: 300 },
-    { label: "Sep", expenses: 90, revenue: 180 },
-    { label: "Okt", expenses: 260, revenue: 320 },
-    { label: "Nov", expenses: 240, revenue: 360 },
-    { label: "Des", expenses: 190, revenue: 270 },
-  ],
-  quarter: [
-    { label: "Q1", expenses: 620, revenue: 830 },
-    { label: "Q2", expenses: 700, revenue: 890 },
-    { label: "Q3", expenses: 440, revenue: 710 },
-    { label: "Q4", expenses: 690, revenue: 950 },
-  ],
-  year: [
-    { label: "2024", expenses: 2100, revenue: 2600 },
-    { label: "2025", expenses: 2340, revenue: 3010 },
-    { label: "2026", expenses: 2450, revenue: 3380 },
-  ],
-};
-
-const channels = [
-  { name: "Shopee", share: 40, value: 5950, color: "#2563EB" },
-  { name: "Tokopedia", share: 30, value: 4460, color: "#94A3B8" },
-  { name: "TikTok Shop", share: 20, value: 2970, color: "#CBD5E1" },
-  { name: "Offline", share: 10, value: 1487, color: "#E2E8F0" },
-];
-
-const heat = [1, 2, 3, 2, 4, 3, 1, 2, 4, 5, 3, 2, 1, 3, 4, 2, 5, 4, 3, 2, 2, 3, 4, 5, 3, 2, 1, 2];
+const { series, channels, heat, orders } = dummy.charts;
 
 const widgetOptions = [
   ["spotlight", "Kartu utama"],
@@ -138,7 +104,7 @@ export function DashboardPage() {
                 <p className="text-[13px] text-slate-500">Total pesanan</p>
                 <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-600">↑ 12,3%</span>
               </div>
-              <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-slate-950 tabular-nums">{formatNumber(14867)}</p>
+              <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-slate-950 tabular-nums">{formatNumber(orders)}</p>
               <div className="mt-5 flex h-2.5 gap-1">
                 {channels.map((item) => (
                   <div key={item.name} className="h-full rounded-full" style={{ width: `${item.share}%`, background: item.color }} />

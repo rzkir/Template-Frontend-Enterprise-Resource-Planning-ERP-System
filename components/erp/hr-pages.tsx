@@ -23,7 +23,6 @@ import { useLabels } from "@/components/erp/labels";
 import { DataTable } from "@/components/erp/data-table";
 import { useHeading } from "@/components/erp/shell";
 import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
-import type { Department, Employee } from "@/types/erp";
 import { cn } from "@/lib/utils";
 
 export function EmployeesPage() {

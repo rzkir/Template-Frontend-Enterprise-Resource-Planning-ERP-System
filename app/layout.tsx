@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
 
 import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 
+import { SpleshScreen } from "@/components/helper/spleshscreen.helper";
 import { SessionProvider } from "@/context/session.context";
 import { Toaster } from "@/components/ui/toast";
-import type { SessionUser } from "@/types/erp";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,18 +25,7 @@ export const metadata: Metadata = {
   description: "Sistem ERP PT Sinar Nusantara untuk operasional, keuangan, SDM, dan pengadaan.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const jar = await cookies();
-  const raw = jar.get("erp_session")?.value;
-  let initialSession: SessionUser | null = null;
-  if (raw) {
-    try {
-      initialSession = JSON.parse(decodeURIComponent(raw)) as SessionUser;
-    } catch {
-      initialSession = null;
-    }
-  }
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
@@ -49,9 +39,30 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               "try{if(localStorage.getItem('erp.theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
           }}
         />
-        <SessionProvider initialSession={initialSession}>{children}</SessionProvider>
+        <Suspense fallback={<SpleshScreen open />}>
+          <SessionFrame>{children}</SessionFrame>
+        </Suspense>
         <Toaster />
       </body>
     </html>
   );
+}
+
+async function SessionFrame({ children }: { children: ReactNode }) {
+  const jar = await cookies();
+  const raw = jar.get("erp_session")?.value;
+  let initialSession: SessionUser | null = null;
+  if (raw) {
+    try {
+      initialSession = JSON.parse(raw) as SessionUser;
+    } catch {
+      try {
+        initialSession = JSON.parse(decodeURIComponent(raw)) as SessionUser;
+      } catch {
+        initialSession = null;
+      }
+    }
+  }
+
+  return <SessionProvider initialSession={initialSession}>{children}</SessionProvider>;
 }

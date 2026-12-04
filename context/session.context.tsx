@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useCookie } from "@/hooks/cookies";
-import type { RoleId, SessionUser } from "@/types/erp";
 
 const COOKIE = "erp_session";
 const MONTH = 60 * 60 * 24 * 30;
@@ -59,5 +58,3 @@ export function useSession() {
   if (!context) throw new Error("useSession harus berada di dalam SessionProvider");
   return context;
 }
-
-export type { RoleId };

@@ -1,4 +1,4 @@
-export type RoleId =
+type RoleId =
   | "super_admin"
   | "director"
   | "manager"
@@ -10,7 +10,7 @@ export type RoleId =
   | "employee"
   | "auditor";
 
-export type Action =
+type Action =
   | "view"
   | "create"
   | "update"
@@ -20,7 +20,7 @@ export type Action =
   | "export"
   | "manage";
 
-export type ModuleId =
+type ModuleId =
   | "dashboard"
   | "hr"
   | "finance"
@@ -34,12 +34,12 @@ export type ModuleId =
   | "reports"
   | "settings";
 
-export type PermissionMatrix = Record<RoleId, Partial<Record<ModuleId, Action[]>>>;
+type PermissionMatrix = Record<RoleId, Partial<Record<ModuleId, Action[]>>>;
 
-export type EmploymentType = "permanent" | "contract" | "internship";
-export type EmploymentStatus = "active" | "inactive" | "terminated";
+type EmploymentType = "permanent" | "contract" | "internship";
+type EmploymentStatus = "active" | "inactive" | "terminated";
 
-export type SessionUser = {
+type SessionUser = {
   userId: string;
   employeeId?: string;
   name: string;
@@ -47,7 +47,7 @@ export type SessionUser = {
   role: RoleId;
 };
 
-export type Company = {
+type Company = {
   name: string;
   legalName: string;
   npwp: string;
@@ -60,7 +60,7 @@ export type Company = {
   fiscalYearStart: number;
 };
 
-export type Department = {
+type Department = {
   id: string;
   name: string;
   code: string;
@@ -70,13 +70,13 @@ export type Department = {
   status: "active" | "inactive";
 };
 
-export type Position = {
+type Position = {
   id: string;
   name: string;
   departmentId: string;
 };
 
-export type Employee = {
+type Employee = {
   id: string;
   employeeNumber: string;
   firstName: string;
@@ -103,7 +103,7 @@ export type Employee = {
   deletedAt?: string;
 };
 
-export type AttendanceRecord = {
+type AttendanceRecord = {
   id: string;
   employeeId: string;
   date: string;
@@ -113,7 +113,7 @@ export type AttendanceRecord = {
   note?: string;
 };
 
-export type LeaveRequest = {
+type LeaveRequest = {
   id: string;
   employeeId: string;
   type: "annual" | "sick" | "special";
@@ -125,7 +125,7 @@ export type LeaveRequest = {
   createdAt: string;
 };
 
-export type LeaveBalance = {
+type LeaveBalance = {
   employeeId: string;
   annual: number;
   annualUsed: number;
@@ -135,7 +135,7 @@ export type LeaveBalance = {
   specialUsed: number;
 };
 
-export type PayrollRecord = {
+type PayrollRecord = {
   id: string;
   period: string;
   employeeId: string;
@@ -147,7 +147,7 @@ export type PayrollRecord = {
   status: "draft" | "processed" | "paid";
 };
 
-export type PerformanceReview = {
+type PerformanceReview = {
   id: string;
   employeeId: string;
   period: string;
@@ -158,7 +158,7 @@ export type PerformanceReview = {
   status: "draft" | "submitted" | "completed";
 };
 
-export type Account = {
+type Account = {
   id: string;
   code: string;
   name: string;
@@ -169,7 +169,7 @@ export type Account = {
   status: "active" | "inactive";
 };
 
-export type FinanceTransaction = {
+type FinanceTransaction = {
   id: string;
   number: string;
   date: string;
@@ -182,7 +182,7 @@ export type FinanceTransaction = {
   attachment?: string;
 };
 
-export type Invoice = {
+type Invoice = {
   id: string;
   number: string;
   party: string;
@@ -194,7 +194,7 @@ export type Invoice = {
   status: "draft" | "sent" | "partial" | "paid" | "overdue";
 };
 
-export type ExpenseClaim = {
+type ExpenseClaim = {
   id: string;
   number: string;
   employeeId: string;
@@ -207,7 +207,7 @@ export type ExpenseClaim = {
   status: "draft" | "pending" | "approved" | "rejected" | "paid" | "revision";
 };
 
-export type Budget = {
+type Budget = {
   id: string;
   name: string;
   scope: "annual" | "department" | "project";
@@ -218,7 +218,7 @@ export type Budget = {
   status: "active" | "closed";
 };
 
-export type Product = {
+type Product = {
   id: string;
   sku: string;
   name: string;
@@ -233,7 +233,7 @@ export type Product = {
   status: "active" | "inactive";
 };
 
-export type Warehouse = {
+type Warehouse = {
   id: string;
   code: string;
   name: string;
@@ -242,7 +242,7 @@ export type Warehouse = {
   status: "active" | "inactive";
 };
 
-export type StockBalance = {
+type StockBalance = {
   id: string;
   productId: string;
   warehouseId: string;
@@ -250,7 +250,7 @@ export type StockBalance = {
   location: string;
 };
 
-export type StockMovement = {
+type StockMovement = {
   id: string;
   number: string;
   date: string;
@@ -263,7 +263,7 @@ export type StockMovement = {
   note: string;
 };
 
-export type Supplier = {
+type Supplier = {
   id: string;
   name: string;
   category: string;
@@ -274,7 +274,7 @@ export type Supplier = {
   status: "active" | "inactive";
 };
 
-export type PurchaseRequest = {
+type PurchaseRequest = {
   id: string;
   requestNumber: string;
   requesterId: string;
@@ -289,7 +289,7 @@ export type PurchaseRequest = {
   updatedAt: string;
 };
 
-export type SupplierQuote = {
+type SupplierQuote = {
   id: string;
   rfq: string;
   supplierId: string;
@@ -299,7 +299,7 @@ export type SupplierQuote = {
   status: "open" | "selected" | "rejected";
 };
 
-export type PurchaseOrder = {
+type PurchaseOrder = {
   id: string;
   number: string;
   supplierId: string;
@@ -317,7 +317,7 @@ export type PurchaseOrder = {
     | "cancelled";
 };
 
-export type GoodsReceipt = {
+type GoodsReceipt = {
   id: string;
   number: string;
   orderId: string;
@@ -327,7 +327,7 @@ export type GoodsReceipt = {
   note: string;
 };
 
-export type Customer = {
+type Customer = {
   id: string;
   name: string;
   industry: string;
@@ -338,7 +338,7 @@ export type Customer = {
   status: "active" | "inactive";
 };
 
-export type Lead = {
+type Lead = {
   id: string;
   name: string;
   company: string;
@@ -355,7 +355,7 @@ export type Lead = {
   updatedAt: string;
 };
 
-export type SalesQuote = {
+type SalesQuote = {
   id: string;
   number: string;
   customerId: string;
@@ -365,7 +365,7 @@ export type SalesQuote = {
   status: "draft" | "sent" | "accepted" | "rejected";
 };
 
-export type SalesOrder = {
+type SalesOrder = {
   id: string;
   number: string;
   customerId: string;
@@ -375,7 +375,7 @@ export type SalesOrder = {
   status: "draft" | "confirmed" | "prepared" | "delivered" | "invoiced" | "paid" | "returned";
 };
 
-export type Project = {
+type Project = {
   id: string;
   code: string;
   name: string;
@@ -389,7 +389,7 @@ export type Project = {
   status: "planned" | "active" | "on_hold" | "completed";
 };
 
-export type Task = {
+type Task = {
   id: string;
   projectId: string;
   title: string;
@@ -398,7 +398,7 @@ export type Task = {
   status: "todo" | "in_progress" | "in_review" | "completed" | "cancelled";
 };
 
-export type Milestone = {
+type Milestone = {
   id: string;
   projectId: string;
   name: string;
@@ -406,7 +406,7 @@ export type Milestone = {
   done: boolean;
 };
 
-export type Asset = {
+type Asset = {
   id: string;
   code: string;
   name: string;
@@ -419,7 +419,7 @@ export type Asset = {
   status: "available" | "assigned" | "maintenance" | "retired" | "disposed";
 };
 
-export type DocumentItem = {
+type DocumentItem = {
   id: string;
   name: string;
   folder: string;
@@ -438,16 +438,16 @@ export type DocumentItem = {
   downloads: number;
 };
 
-export type ApprovalStep = { id: string; role: RoleId; name: string };
+type ApprovalStep = { id: string; role: RoleId; name: string };
 
-export type Workflow = {
+type Workflow = {
   id: string;
   name: string;
   module: string;
   steps: ApprovalStep[];
 };
 
-export type ApprovalItem = {
+type ApprovalItem = {
   id: string;
   title: string;
   module: string;
@@ -464,7 +464,7 @@ export type ApprovalItem = {
   timeline: { id: string; actor: string; action: string; note?: string; at: string }[];
 };
 
-export type AppNotification = {
+type AppNotification = {
   id: string;
   category: "approval" | "hr" | "finance" | "inventory" | "procurement" | "sales" | "project" | "system";
   title: string;
@@ -474,7 +474,7 @@ export type AppNotification = {
   createdAt: string;
 };
 
-export type Activity = {
+type Activity = {
   id: string;
   actor: string;
   action: string;
@@ -484,7 +484,7 @@ export type Activity = {
   at: string;
 };
 
-export type AppUser = {
+type AppUser = {
   id: string;
   employeeId?: string;
   name: string;
@@ -495,14 +495,14 @@ export type AppUser = {
   password: string;
 };
 
-export type Preferences = {
+type Preferences = {
   fiscalYearStart: number;
   emailApprovals: boolean;
   emailHr: boolean;
   compactTables: boolean;
 };
 
-export type WorkspaceData = {
+type WorkspaceData = {
   company: Company;
   departments: Department[];
   positions: Position[];

@@ -11,7 +11,6 @@ import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
 import { DataTable } from "@/components/erp/data-table";
 import { Field, StatusBadge, controlClass } from "@/components/erp/ui";
-import type { Supplier } from "@/types/erp";
 
 export function RequestsPage() {
   const { session } = useSession();
