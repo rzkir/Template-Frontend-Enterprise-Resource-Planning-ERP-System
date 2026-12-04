@@ -87,7 +87,7 @@ export function DashboardPage() {
       {loading ? (
         <div className="grid gap-4 xl:grid-cols-3">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className={cn("h-40 animate-pulse rounded-2xl bg-[#F4F6F8]", index === 3 && "xl:col-span-2")} />
+            <div key={index} className={cn("h-40 animate-pulse rounded-2xl bg-muted", index === 3 && "xl:col-span-2")} />
           ))}
         </div>
       ) : (
@@ -101,10 +101,10 @@ export function DashboardPage() {
           {show("channels") ? (
             <article className={cn(panelClass, "p-5")}>
               <div className="flex items-start justify-between">
-                <p className="text-[13px] text-slate-500">Total pesanan</p>
+                <p className="text-[13px] text-muted-foreground">Total pesanan</p>
                 <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-600">↑ 12,3%</span>
               </div>
-              <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-slate-950 tabular-nums">{formatNumber(orders)}</p>
+              <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-foreground tabular-nums">{formatNumber(orders)}</p>
               <div className="mt-5 flex h-2.5 gap-1">
                 {channels.map((item) => (
                   <div key={item.name} className="h-full rounded-full" style={{ width: `${item.share}%`, background: item.color }} />
@@ -113,17 +113,17 @@ export function DashboardPage() {
               <ul className="mt-4 space-y-2.5">
                 {channels.map((item) => (
                   <li key={item.name} className="flex items-center justify-between text-[13px]">
-                    <span className="flex items-center gap-2 text-slate-600">
+                    <span className="flex items-center gap-2 text-muted-foreground">
                       <span className="size-2 rounded-full" style={{ background: item.color }} />
                       {item.name}
                     </span>
-                    <span className="tabular-nums text-slate-400">{formatNumber(item.value)} · {item.share}%</span>
+                    <span className="tabular-nums text-muted-foreground">{formatNumber(item.value)} · {item.share}%</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-4 flex items-center justify-between text-xs">
-                <span className="text-slate-400">Lacak saluran pesanan</span>
-                <Link href="/sales/orders" className="font-medium text-[#2563EB]">Lihat detail</Link>
+                <span className="text-muted-foreground">Lacak saluran pesanan</span>
+                <Link href="/sales/orders" className="font-medium text-primary">Lihat detail</Link>
               </div>
             </article>
           ) : <div />}
@@ -132,12 +132,12 @@ export function DashboardPage() {
             <article className={cn(panelClass, "p-5 xl:col-span-2")}>
               <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-sm font-medium text-slate-900">Pengeluaran bulanan</h2>
-                  <p className="text-xs text-slate-400">Pantau ritme belanja operasional. Angka dalam jutaan rupiah.</p>
+                  <h2 className="text-sm font-medium text-foreground">Pengeluaran bulanan</h2>
+                  <p className="text-xs text-muted-foreground">Pantau ritme belanja operasional. Angka dalam jutaan rupiah.</p>
                 </div>
-                <div className="flex rounded-lg bg-[#F4F6F8] p-0.5">
+                <div className="flex rounded-lg bg-muted p-0.5">
                   {periods.map(([id, label]) => (
-                    <button key={id} type="button" onClick={() => setRange(id)} className={cn("rounded-md px-2.5 py-1 text-xs", range === id ? "bg-white font-medium text-slate-900 shadow-sm" : "text-slate-500")}>
+                    <button key={id} type="button" onClick={() => setRange(id)} className={cn("rounded-md px-2.5 py-1 text-xs", range === id ? "bg-background font-medium text-foreground shadow-sm" : "text-muted-foreground")}>
                       {label}
                     </button>
                   ))}
@@ -147,13 +147,13 @@ export function DashboardPage() {
                 <BarChart data={series[range]} barSize={22}>
                   <defs>
                     <linearGradient id="expenseBar" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#7EB6FF" />
-                      <stop offset="100%" stopColor="#D9E9FF" />
+                      <stop offset="0%" stopColor="var(--chart-2)" />
+                      <stop offset="100%" stopColor="var(--chart-5)" />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid vertical={false} stroke="#EEF2F7" />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: "#94A3B8", fontSize: 12 }} />
-                  <YAxis tickLine={false} axisLine={false} width={36} tick={{ fill: "#94A3B8", fontSize: 12 }} />
+                  <CartesianGrid vertical={false} stroke="var(--border)" />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+                  <YAxis tickLine={false} axisLine={false} width={36} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <Bar dataKey="expenses" fill="url(#expenseBar)" radius={[8, 8, 0, 0]} />
                 </BarChart>
@@ -163,8 +163,8 @@ export function DashboardPage() {
 
           <article className={cn(panelClass, "p-5")}>
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-medium text-slate-900">Frekuensi pesanan</h2>
-              <select className="h-7 rounded-lg border border-[#E7EDF5] bg-white px-2 text-xs text-slate-500" aria-label="Rentang frekuensi" value={department} onChange={(event) => setDepartment(event.target.value)}>
+              <h2 className="text-sm font-medium text-foreground">Frekuensi pesanan</h2>
+              <select className="h-7 rounded-lg border border-border bg-card px-2 text-xs text-muted-foreground" aria-label="Rentang frekuensi" value={department} onChange={(event) => setDepartment(event.target.value)}>
                 <option value="all">Minggu ini</option>
                 {data.departments.map((item) => (
                   <option key={item.id} value={item.id}>{item.name}</option>
@@ -172,7 +172,7 @@ export function DashboardPage() {
               </select>
             </div>
             <div className="mt-4 grid grid-cols-[36px_1fr] gap-2">
-              <div className="grid grid-rows-4 text-[10px] text-slate-400">
+              <div className="grid grid-rows-4 text-[10px] text-muted-foreground">
                 <span>18.00</span>
                 <span>15.00</span>
                 <span>12.00</span>
@@ -192,7 +192,7 @@ export function DashboardPage() {
         <div className="relative">
           <Button type="button" variant="outline" size="sm" onClick={() => setCustomize((open) => !open)}>Sesuaikan</Button>
           {customize ? (
-            <div className="absolute z-20 mt-1 w-52 rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200">
+            <div className="absolute z-20 mt-1 w-52 rounded-xl bg-popover p-2 text-popover-foreground shadow-lg ring-1 ring-foreground/10">
               {widgetOptions.map(([id, label]) => (
                 <label key={id} className="flex items-center gap-2 px-2 py-1 text-sm">
                   <input type="checkbox" checked={widgets.includes(id)} onChange={() => toggleWidget(id)} />
@@ -219,17 +219,17 @@ export function DashboardPage() {
           <article className={cn(panelClass, "p-5")}>
             <h2 className="text-sm font-medium">Karyawan</h2>
             <p className="mt-3 text-3xl font-semibold tabular-nums">{formatNumber(employees.length)}</p>
-            <p className="mt-1 text-xs text-slate-400">{active} aktif · {employees.length - active} nonaktif{session ? ` · ${session.name}` : ""}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{active} aktif · {employees.length - active} nonaktif{session ? ` · ${session.name}` : ""}</p>
           </article>
           <article className={cn(panelClass, "p-5")}>
             <h2 className="text-sm font-medium">Persetujuan</h2>
             <p className="mt-3 text-3xl font-semibold tabular-nums">{pending.length}</p>
-            <Link href="/approvals" className="mt-3 inline-block text-xs font-medium text-[#2563EB]">Buka kotak masuk</Link>
+            <Link href="/approvals" className="mt-3 inline-block text-xs font-medium text-primary">Buka kotak masuk</Link>
           </article>
           <article className={cn(panelClass, "p-5")}>
             <h2 className="text-sm font-medium">Stok menipis</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {low.length === 0 ? <li className="text-slate-400">Tidak ada peringatan.</li> : null}
+              {low.length === 0 ? <li className="text-muted-foreground">Tidak ada peringatan.</li> : null}
               {low.map((item) => (
                 <li key={item.id} className="flex items-center justify-between gap-2">
                   <span>{item.name}</span>
@@ -247,7 +247,7 @@ export function DashboardPage() {
                     <Link href={`/projects/${item.id}`}>{item.name}</Link>
                     <span className="tabular-nums">{item.progress}%</span>
                   </div>
-                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
+                  <div className="mt-1 h-1.5 rounded-full bg-muted">
                     <div className="h-1.5 rounded-full bg-[#93C5FD]" style={{ width: `${item.progress}%` }} />
                   </div>
                 </li>

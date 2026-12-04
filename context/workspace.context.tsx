@@ -21,10 +21,11 @@ function stamp() {
 }
 
 function freshData(): WorkspaceData {
-  const copy = structuredClone(raw);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
-  delete (copy as any).charts;
-  return copy as WorkspaceData;
+  const { charts, navigation, quickLinks, ...workspace } = structuredClone(raw);
+  void charts;
+  void navigation;
+  void quickLinks;
+  return workspace as WorkspaceData;
 }
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {

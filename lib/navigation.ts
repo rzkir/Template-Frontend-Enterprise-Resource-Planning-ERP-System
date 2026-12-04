@@ -21,6 +21,34 @@ import {
   Wallet,
   Warehouse,
 } from "lucide-react";
+import data from "@/constants/data.json";
+
+const ICONS: Record<string, LucideIcon> = {
+  BadgeCheck,
+  BarChart3,
+  Boxes,
+  Briefcase,
+  Building2,
+  CalendarCheck,
+  ClipboardList,
+  FileText,
+  FolderKanban,
+  HandCoins,
+  Landmark,
+  LayoutDashboard,
+  Package,
+  Receipt,
+  Settings,
+  ShoppingCart,
+  Truck,
+  Users,
+  Wallet,
+  Warehouse,
+};
+
+function iconOf(name: string) {
+  return ICONS[name] ?? FileText;
+}
 
 export type NavItem = {
   href: string;
@@ -37,146 +65,18 @@ export type NavModule = {
   items: NavItem[];
 };
 
-export const NAV_MODULES: NavModule[] = [
-  {
-    id: "dashboard",
-    label: "Ikhtisar",
-    icon: LayoutDashboard,
-    href: "/dashboard",
-    items: [
-      { href: "/dashboard", label: "Dasbor eksekutif", description: "Ringkasan kondisi perusahaan.", icon: LayoutDashboard },
-      { href: "/dashboard/analytics", label: "Analitik", description: "Tren pendapatan, biaya, dan kas.", icon: BarChart3 },
-      { href: "/dashboard/activity", label: "Aktivitas", description: "Jejak aktivitas lintas departemen.", icon: ClipboardList },
-    ],
-  },
-  {
-    id: "hr",
-    label: "Sumber daya manusia",
-    icon: Users,
-    href: "/hr/employees",
-    items: [
-      { href: "/hr/employees", label: "Karyawan", description: "Direktori dan data karyawan.", icon: Users },
-      { href: "/hr/departments", label: "Departemen", description: "Struktur dan anggaran departemen.", icon: Building2 },
-      { href: "/hr/attendance", label: "Kehadiran", description: "Absensi harian dan rekap.", icon: CalendarCheck },
-      { href: "/hr/leave", label: "Cuti", description: "Pengajuan dan saldo cuti.", icon: CalendarCheck },
-      { href: "/hr/payroll", label: "Penggajian", description: "Periode, komponen, dan slip gaji.", icon: HandCoins },
-      { href: "/hr/performance", label: "Kinerja", description: "Sasaran dan penilaian.", icon: BarChart3 },
-    ],
-  },
-  {
-    id: "finance",
-    label: "Keuangan",
-    icon: Wallet,
-    href: "/finance",
-    items: [
-      { href: "/finance", label: "Ikhtisar", description: "Posisi keuangan perusahaan.", icon: Wallet },
-      { href: "/finance/accounts", label: "Bagan akun", description: "Kode dan saldo akun.", icon: Landmark },
-      { href: "/finance/transactions", label: "Transaksi", description: "Pemasukan, pengeluaran, dan transfer.", icon: Receipt },
-      { href: "/finance/invoices", label: "Tagihan", description: "Piutang dan utang usaha.", icon: FileText },
-      { href: "/finance/expenses", label: "Biaya", description: "Klaim dan penggantian.", icon: HandCoins },
-      { href: "/finance/budgets", label: "Anggaran", description: "Rencana dibanding realisasi.", icon: BarChart3 },
-      { href: "/finance/reports", label: "Laporan keuangan", description: "Laba rugi, neraca, dan arus kas.", icon: FileText },
-    ],
-  },
-  {
-    id: "inventory",
-    label: "Inventaris",
-    icon: Package,
-    href: "/inventory/products",
-    items: [
-      { href: "/inventory/products", label: "Produk", description: "Katalog, SKU, dan kategori.", icon: Package },
-      { href: "/inventory/warehouses", label: "Gudang", description: "Lokasi penyimpanan.", icon: Warehouse },
-      { href: "/inventory/stock", label: "Stok", description: "Saldo dan peringatan stok rendah.", icon: Boxes },
-      { href: "/inventory/movements", label: "Pergerakan", description: "Masuk, keluar, dan transfer.", icon: Truck },
-      { href: "/inventory/adjustments", label: "Penyesuaian", description: "Stok opname dan koreksi.", icon: ClipboardList },
-    ],
-  },
-  {
-    id: "procurement",
-    label: "Pengadaan",
-    icon: ShoppingCart,
-    href: "/procurement/requests",
-    items: [
-      { href: "/procurement/requests", label: "Permintaan", description: "Permintaan pembelian internal.", icon: ClipboardList },
-      { href: "/procurement/suppliers", label: "Pemasok", description: "Direktori pemasok.", icon: Building2 },
-      { href: "/procurement/quotations", label: "Penawaran", description: "RFQ dan perbandingan harga.", icon: FileText },
-      { href: "/procurement/orders", label: "Pesanan pembelian", description: "Purchase order dan status.", icon: ShoppingCart },
-      { href: "/procurement/receipts", label: "Penerimaan barang", description: "Goods receipt.", icon: Truck },
-    ],
-  },
-  {
-    id: "sales",
-    label: "Penjualan & CRM",
-    icon: Briefcase,
-    href: "/sales/customers",
-    items: [
-      { href: "/sales/customers", label: "Pelanggan", description: "Profil pelanggan.", icon: Users },
-      { href: "/sales/leads", label: "Prospek", description: "Pipeline penjualan.", icon: Briefcase },
-      { href: "/sales/quotations", label: "Penawaran", description: "Quotation ke pelanggan.", icon: FileText },
-      { href: "/sales/orders", label: "Pesanan penjualan", description: "Order, pengiriman, dan pembayaran.", icon: ShoppingCart },
-    ],
-  },
-  {
-    id: "projects",
-    label: "Proyek",
-    icon: FolderKanban,
-    href: "/projects",
-    items: [
-      { href: "/projects", label: "Daftar proyek", description: "Anggaran, progres, dan tim.", icon: FolderKanban },
-    ],
-  },
-  {
-    id: "assets",
-    label: "Aset",
-    icon: Landmark,
-    href: "/assets",
-    items: [
-      { href: "/assets", label: "Registri aset", description: "Kondisi, lokasi, dan penyusutan.", icon: Landmark },
-    ],
-  },
-  {
-    id: "documents",
-    label: "Dokumen",
-    icon: FileText,
-    href: "/documents",
-    items: [
-      { href: "/documents", label: "Repositori", description: "Berkas, kontrak, dan versi.", icon: FileText },
-    ],
-  },
-  {
-    id: "approvals",
-    label: "Persetujuan",
-    icon: BadgeCheck,
-    href: "/approvals",
-    items: [
-      { href: "/approvals", label: "Kotak masuk", description: "Antrian persetujuan Anda.", icon: BadgeCheck },
-      { href: "/approvals/history", label: "Riwayat", description: "Keputusan yang sudah selesai.", icon: ClipboardList },
-    ],
-  },
-  {
-    id: "reports",
-    label: "Laporan",
-    icon: BarChart3,
-    href: "/reports",
-    items: [
-      { href: "/reports", label: "Pusat laporan", description: "Laporan bisnis dan ekspor.", icon: BarChart3 },
-    ],
-  },
-  {
-    id: "settings",
-    label: "Pengaturan",
-    icon: Settings,
-    href: "/settings/company",
-    items: [
-      { href: "/settings/company", label: "Perusahaan", description: "Profil PT.", icon: Building2 },
-      { href: "/settings/users", label: "Pengguna", description: "Akun dan status.", icon: Users },
-      { href: "/settings/roles", label: "Peran", description: "Tanggung jawab setiap peran.", icon: BadgeCheck },
-      { href: "/settings/permissions", label: "Hak akses", description: "Matriks izin RBAC.", icon: Settings },
-      { href: "/settings/workflows", label: "Alur kerja", description: "Langkah persetujuan.", icon: ClipboardList },
-      { href: "/settings/preferences", label: "Preferensi", description: "Tampilan, fiskal, dan notifikasi.", icon: Settings },
-    ],
-  },
-];
+export const NAV_MODULES: NavModule[] = data.navigation.map((item) => ({
+  id: item.id as ModuleId,
+  label: item.label,
+  icon: iconOf(item.icon),
+  href: item.href,
+  items: item.items.map((link) => ({ ...link, icon: iconOf(link.icon) })),
+}));
+
+export const QUICK_LINKS = data.quickLinks.map((item) => ({
+  ...item,
+  module: item.module as ModuleId,
+}));
 
 export type Crumb = { href: string; label: string };
 

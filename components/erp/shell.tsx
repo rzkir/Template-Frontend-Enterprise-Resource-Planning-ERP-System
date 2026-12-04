@@ -8,6 +8,7 @@ import {
   CircleHelp,
   LogOut,
   Menu,
+  Monitor,
   Moon,
   PanelLeftOpen,
   Plus,
@@ -16,10 +17,10 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { NAV_MODULES, matchRoute, moduleFromPath } from "@/lib/navigation";
+import { NAV_MODULES, QUICK_LINKS, matchRoute, moduleFromPath } from "@/lib/navigation";
 import { ROLE_LABEL } from "@/lib/permissions";
 import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,8 @@ import { useSession } from "@/context/session.context";
 import { readCookie } from "@/service/cookies.service";
 import { useWorkspace } from "@/context/workspace.context";
 import { useCache } from "@/hooks/cache";
+import { nextTheme, useTheme } from "@/context/thema.context";
+import { readCache } from "@/service/cache.service";
 import { AccessDenied } from "@/components/erp/ui";
 import { LogoutSplashScreen } from "@/components/helper/spleshscreen.helper";
 import { Sidebar, SidebarMenu } from "@/components/helper/sidebar.helper";
@@ -42,6 +45,15 @@ export function useHeading(title?: string, description?: string) {
     return () => context.setOverride(null);
   }, [context, title, description]);
 }
+
+const shortcuts = [
+  { label: "Cari", keys: ["Ctrl", "K"] },
+  { label: "Menu", keys: ["Ctrl", "B"] },
+  { label: "Buat cepat", keys: ["Ctrl", "N"] },
+  { label: "Notifikasi", keys: ["Ctrl", "Shift", "M"] },
+  { label: "Bantuan", keys: ["Ctrl", "/"] },
+  { label: "Tema", keys: ["Ctrl", "\\"] },
+] as const;
 
 const categoryLabel: Record<string, string> = {
   approval: "Persetujuan",
@@ -60,9 +72,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { ready, session, signOut, updateSession } = useSession();
   const { data, can, markNotification, markAllNotifications } = useWorkspace();
   const [sidebar, setSidebar] = useCache("erp.sidebar", "open");
-  const [theme, setTheme] = useCache("erp.theme");
+  const { theme, setTheme } = useTheme();
   const collapsed = sidebar === "collapsed";
-  const dark = theme === "dark";
   const [menuState, setMenuState] = React.useState({ path: pathname, query: "" });
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
@@ -95,21 +106,66 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const menuQuery = menuState.path === pathname ? menuState.query : "";
 
   React.useEffect(() => {
+    function typing(target: EventTarget | null) {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+    }
     function onKey(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen(true);
-      }
       if (event.key === "Escape") {
         setSearchOpen(false);
         setNoticeOpen(false);
         setCreateOpen(false);
         setUserOpen(false);
+        setHelpOpen(false);
+        return;
+      }
+      const mod = event.metaKey || event.ctrlKey;
+      if (!mod || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "k" && !event.shiftKey) {
+        event.preventDefault();
+        setSearchOpen(true);
+        setCreateOpen(false);
+        setNoticeOpen(false);
+        setUserOpen(false);
+        return;
+      }
+      if (typing(event.target)) return;
+      if (key === "b" && !event.shiftKey) {
+        event.preventDefault();
+        setSidebar(readCache("erp.sidebar") === "collapsed" ? "open" : "collapsed");
+        return;
+      }
+      if (key === "n" && !event.shiftKey) {
+        event.preventDefault();
+        setCreateOpen((open) => !open);
+        setNoticeOpen(false);
+        setUserOpen(false);
+        setSearchOpen(false);
+        return;
+      }
+      if (key === "m" && event.shiftKey) {
+        event.preventDefault();
+        setNoticeOpen((open) => !open);
+        setCreateOpen(false);
+        setUserOpen(false);
+        setSearchOpen(false);
+        return;
+      }
+      if (key === "/" && !event.shiftKey) {
+        event.preventDefault();
+        setHelpOpen(true);
+        return;
+      }
+      if (key === "\\" && !event.shiftKey) {
+        event.preventDefault();
+        setTheme(nextTheme(theme));
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [setSidebar, setTheme, theme]);
 
   if (loggingOut) {
     return <LogoutSplashScreen open name={logoutName} onDone={finishLogout} />;
@@ -129,14 +185,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const description = override?.description ?? meta.description;
   const unread = data.notifications.filter((item) => !item.read).length;
   const notices = data.notifications.filter((item) => noticeFilter === "all" || item.category === noticeFilter);
-  const creates = [
-    { href: "/hr/employees/new", label: "Karyawan", module: "hr" as ModuleId },
-    { href: "/hr/leave", label: "Pengajuan cuti", module: "hr" as ModuleId },
-    { href: "/finance/expenses", label: "Klaim biaya", module: "finance" as ModuleId },
-    { href: "/procurement/requests", label: "Permintaan pembelian", module: "procurement" as ModuleId },
-    { href: "/sales/leads", label: "Prospek", module: "sales" as ModuleId },
-    { href: "/projects", label: "Proyek", module: "projects" as ModuleId },
-  ].filter((item) => can(item.module, "create"));
+  const creates = QUICK_LINKS.filter((item) => can(item.module, "create"));
 
   const results = query.trim().length < 2
     ? []
@@ -149,11 +198,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
         ...data.projects.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())).map((item) => ({ href: `/projects/${item.id}`, label: item.name, hint: "Proyek" })),
       ].slice(0, 8);
 
-  function toggleTheme() {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    setTheme(next ? "dark" : "light");
-  }
+  const themeChoices = [
+    { id: "system" as const, label: "Perangkat", icon: Monitor },
+    { id: "light" as const, label: "Terang", icon: Sun },
+    { id: "dark" as const, label: "Gelap", icon: Moon },
+  ];
 
   function toggleSidebar() {
     setSidebar(collapsed ? "open" : "collapsed");
@@ -200,30 +249,39 @@ export function Shell({ children }: { children: React.ReactNode }) {
           onNavigate={() => setMobileOpen(false)}
           onSearch={() => setSearchOpen(true)}
         />
-        <div className="flex min-w-0 flex-1 flex-col bg-white dark:bg-background">
+        <div className="flex min-w-0 flex-1 flex-col bg-background text-foreground">
           <header className="no-print flex items-start justify-between gap-4 px-6 pt-5">
             <div className="flex min-w-0 items-start gap-3">
               <Button type="button" variant="ghost" size="icon-sm" className="mt-0.5 md:hidden" onClick={() => setMobileOpen(true)} aria-label="Buka navigasi">
                 <Menu />
               </Button>
               {collapsed ? (
-                <Button type="button" variant="ghost" size="icon-sm" className="mt-0.5 hidden lg:inline-flex" onClick={toggleSidebar} aria-label="Buka menu">
-                  <PanelLeftOpen />
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="mt-0.5 hidden animate-in fade-in slide-in-from-left-2 duration-300 lg:inline-flex" onClick={toggleSidebar} aria-label="Buka menu" />}>
+                    <PanelLeftOpen />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    Buka menu
+                    <KbdGroup>
+                      <Kbd>Ctrl</Kbd>
+                      <Kbd>B</Kbd>
+                    </KbdGroup>
+                  </TooltipContent>
+                </Tooltip>
               ) : null}
               {CurrentIcon ? (
-                <span className="mt-0.5 hidden size-8 place-items-center rounded-lg bg-blue-50 text-[#2563EB] sm:grid">
+                <span className="mt-0.5 hidden size-8 place-items-center rounded-lg bg-accent text-primary sm:grid">
                   <CurrentIcon className="size-4" />
                 </span>
               ) : null}
               <div className="min-w-0">
-                <h1 className="truncate text-[22px] leading-tight font-semibold tracking-tight text-slate-950 dark:text-white">{title}</h1>
-                <p className="mt-1 text-[13px] text-slate-400">{description}</p>
-                <nav aria-label="Jejak halaman" className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-slate-400">
+                <h1 className="truncate text-[22px] leading-tight font-semibold tracking-tight text-foreground">{title}</h1>
+                <p className="mt-1 text-[13px] text-muted-foreground">{description}</p>
+                <nav aria-label="Jejak halaman" className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
                   {meta.crumbs.map((crumb, index) => (
                     <React.Fragment key={`${crumb.href}-${crumb.label}`}>
                       {index > 0 ? <span>/</span> : null}
-                      <Link href={crumb.href} className="hover:text-slate-700">
+                      <Link href={crumb.href} className="hover:text-foreground">
                         {crumb.label}
                       </Link>
                     </React.Fragment>
@@ -233,19 +291,30 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <Tooltip>
-                <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-slate-500" onClick={() => setSearchOpen(true)} aria-label="Pencarian global" />}>
+                <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground" onClick={() => setSearchOpen(true)} aria-label="Pencarian global" />}>
                   <Search />
                 </TooltipTrigger>
                 <TooltipContent>
                   Cari
-                  <Kbd>Ctrl</Kbd>
-                  <Kbd>K</Kbd>
+                  <KbdGroup>
+                    <Kbd>Ctrl</Kbd>
+                    <Kbd>K</Kbd>
+                  </KbdGroup>
                 </TooltipContent>
               </Tooltip>
               <div className="relative">
-                <Button type="button" variant="ghost" size="icon-sm" className="text-slate-500" onClick={() => setCreateOpen((open) => !open)} aria-label="Buat cepat" aria-expanded={createOpen}>
-                  <Plus />
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground" onClick={() => setCreateOpen((open) => !open)} aria-label="Buat cepat" aria-expanded={createOpen} />}>
+                    <Plus />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    Buat cepat
+                    <KbdGroup>
+                      <Kbd>Ctrl</Kbd>
+                      <Kbd>N</Kbd>
+                    </KbdGroup>
+                  </TooltipContent>
+                </Tooltip>
                 {createOpen ? (
                   <div className="absolute right-0 z-30 mt-2 w-56 rounded-xl bg-popover p-1 shadow-lg ring-1 ring-foreground/10">
                     {creates.length === 0 ? <p className="px-3 py-2 text-sm text-muted-foreground">Tidak ada tindakan untuk peran ini.</p> : null}
@@ -258,21 +327,31 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 ) : null}
               </div>
               <div className="relative">
-                <Button type="button" variant="ghost" size="icon-sm" className="text-slate-500" onClick={() => setNoticeOpen((open) => !open)} aria-label={`Notifikasi, ${unread} belum dibaca`}>
-                  <Bell />
-                  {unread > 0 ? <span className="absolute top-1 right-1 size-1.5 rounded-full bg-[#2563EB]" /> : null}
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground" onClick={() => setNoticeOpen((open) => !open)} aria-label={`Notifikasi, ${unread} belum dibaca`} />}>
+                    <Bell />
+                    {unread > 0 ? <span className="absolute top-1 right-1 size-1.5 rounded-full bg-primary" /> : null}
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    Notifikasi
+                    <KbdGroup>
+                      <Kbd>Ctrl</Kbd>
+                      <Kbd>Shift</Kbd>
+                      <Kbd>M</Kbd>
+                    </KbdGroup>
+                  </TooltipContent>
+                </Tooltip>
                 {noticeOpen ? (
                   <div className="absolute right-0 z-30 mt-2 w-[min(92vw,360px)] rounded-2xl bg-popover p-2 shadow-xl ring-1 ring-foreground/10">
                     <div className="flex items-center justify-between px-2 py-1">
                       <p className="text-sm font-medium">Notifikasi</p>
-                      <button type="button" className="text-xs text-[#2563EB]" onClick={markAllNotifications}>
+                      <button type="button" className="text-xs text-primary" onClick={markAllNotifications}>
                         Tandai semua dibaca
                       </button>
                     </div>
                     <div className="flex gap-1 overflow-x-auto px-1 py-1">
                       {["all", "approval", "hr", "finance", "inventory", "procurement", "sales", "project"].map((item) => (
-                        <button key={item} type="button" onClick={() => setNoticeFilter(item)} className={cn("rounded-full px-2 py-1 text-[11px]", noticeFilter === item ? "bg-blue-50 text-[#2563EB]" : "text-muted-foreground")}>
+                        <button key={item} type="button" onClick={() => setNoticeFilter(item)} className={cn("rounded-full px-2 py-1 text-[11px]", noticeFilter === item ? "bg-accent text-primary" : "text-muted-foreground")}>
                           {item === "all" ? "Semua" : categoryLabel[item]}
                         </button>
                       ))}
@@ -291,7 +370,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                           }}
                         >
                           <span className="flex items-center gap-2 text-sm font-medium">
-                            {!item.read ? <span className="size-1.5 rounded-full bg-[#2563EB]" /> : null}
+                            {!item.read ? <span className="size-1.5 rounded-full bg-primary" /> : null}
                             {item.title}
                           </span>
                           <span className="text-xs text-muted-foreground">{item.body}</span>
@@ -303,11 +382,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 ) : null}
               </div>
               <div className="relative ml-1">
-                <button type="button" onClick={() => setUserOpen((open) => !open)} className="flex items-center gap-2 rounded-full py-1 pr-1 pl-1 hover:bg-[#F6F7F9]" aria-label="Menu profil">
+                <button type="button" onClick={() => setUserOpen((open) => !open)} className="flex items-center gap-2 rounded-full py-1 pr-1 pl-1 hover:bg-muted" aria-label="Menu profil">
                   <span className="grid size-8 place-items-center rounded-full bg-linear-to-br from-slate-200 to-slate-400 text-xs font-medium text-slate-800">{session.name.slice(0, 1)}</span>
                   <span className="hidden text-left leading-tight lg:block">
-                    <span className="block text-[13px] font-medium text-slate-900 dark:text-white">{session.name}</span>
-                    <span className="block text-[11px] text-slate-400">{ROLE_LABEL[session.role]}</span>
+                    <span className="block text-[13px] font-medium text-foreground">{session.name}</span>
+                    <span className="block text-[11px] text-muted-foreground">{ROLE_LABEL[session.role]}</span>
                   </span>
                 </button>
                 {userOpen ? (
@@ -331,10 +410,30 @@ export function Shell({ children }: { children: React.ReactNode }) {
                       <CircleHelp className="size-4" />
                       Bantuan
                     </button>
-                    <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-muted" onClick={toggleTheme}>
-                      {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-                      {dark ? "Tema terang" : "Tema gelap"}
-                    </button>
+                    <div className="px-2 py-2">
+                      <p className="mb-1.5 text-xs text-muted-foreground">Tema</p>
+                      <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="group" aria-label="Tema">
+                        {themeChoices.map((item) => {
+                          const Icon = item.icon;
+                          const active = theme === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              aria-pressed={active}
+                              className={cn(
+                                "flex flex-col items-center gap-1 rounded-md px-1 py-1.5 text-[11px] text-muted-foreground",
+                                active && "bg-background font-medium text-foreground shadow-sm",
+                              )}
+                              onClick={() => setTheme(item.id)}
+                            >
+                              <Icon className="size-3.5" />
+                              {item.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                     <button
                       type="button"
                       className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-muted"
@@ -377,6 +476,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <SheetTitle>Bantuan</SheetTitle>
             </SheetHeader>
             <div className="grid gap-3 px-4 text-sm text-muted-foreground">
+              <div className="grid gap-2 text-foreground">
+                {shortcuts.map((item) => (
+                  <div key={item.label} className="flex items-center justify-between gap-3">
+                    <span>{item.label}</span>
+                    <KbdGroup>
+                      {item.keys.map((key) => (
+                        <Kbd key={key}>{key}</Kbd>
+                      ))}
+                    </KbdGroup>
+                  </div>
+                ))}
+              </div>
               <p>Gunakan menu kiri untuk berpindah modul. Izin yang terlihat mengikuti peran di menu profil.</p>
               <p>Kata sandi demo untuk semua akun: <span className="font-medium text-foreground">demo123</span></p>
               <p>Angka keuangan, pajak, dan penggajian belum dihitung oleh mesin akuntansi. Backend wajib memvalidasi ulang.</p>

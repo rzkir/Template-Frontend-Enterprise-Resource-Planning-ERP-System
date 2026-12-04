@@ -8,7 +8,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { cn } from "@/lib/utils";
 
 export const panelClass =
-  "rounded-2xl border border-[#E7EDF5] bg-white text-card-foreground shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/10 dark:bg-card";
+  "rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(15,23,42,0.03)]";
 
 export const controlClass =
   "h-9 w-full rounded-lg border border-input bg-card px-2.5 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -200,13 +200,13 @@ export function KpiCard({
   return (
     <article className={cn(panelClass, "flex min-h-37 flex-col justify-between p-5")}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] text-slate-500">{label}</p>
+        <p className="text-[13px] text-muted-foreground">{label}</p>
         {trend ? <Trend value={trend} positive={positive} /> : null}
       </div>
-      <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-slate-950 tabular-nums dark:text-white">{value}</p>
-      <div className="mt-5 flex items-center justify-between gap-3 text-xs text-slate-400">
+      <p className="mt-4 text-[32px] leading-none font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
+      <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted-foreground">
         <span>{hint}</span>
-        {action ? <span className="font-medium text-[#2563EB]">{action}</span> : null}
+        {action ? <span className="font-medium text-primary">{action}</span> : null}
       </div>
     </article>
   );

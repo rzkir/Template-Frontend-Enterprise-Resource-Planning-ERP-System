@@ -20,7 +20,7 @@ import { useSession } from "@/context/session.context";
 
 import { useWorkspace } from "@/context/workspace.context";
 
-import { useCache } from "@/hooks/cache";
+import { useTheme } from "@/context/thema.context";
 
 import { DataTable } from "@/components/helper/table.helper";
 
@@ -455,8 +455,7 @@ export function WorkflowsPage() {
 
 export function PreferencesPage() {
   const { data, updatePreferences, resetDemo } = useWorkspace();
-  const [theme, setTheme] = useCache("erp.theme");
-  const dark = theme === "dark";
+  const { theme, setTheme } = useTheme();
   return (
     <form
       className={cn(panelClass, "grid max-w-xl gap-3 p-4")}
@@ -470,8 +469,7 @@ export function PreferencesPage() {
           compactTables: form.get("compact") === "on",
         });
         const nextTheme = String(form.get("theme"));
-        document.documentElement.classList.toggle("dark", nextTheme === "dark");
-        setTheme(nextTheme);
+        if (nextTheme === "system" || nextTheme === "light" || nextTheme === "dark") setTheme(nextTheme);
       }}
     >
       <Field label="Awal tahun fiskal">
@@ -480,7 +478,8 @@ export function PreferencesPage() {
         </select>
       </Field>
       <Field label="Tema">
-        <select name="theme" className={controlClass} defaultValue={dark ? "dark" : "light"}>
+        <select key={theme} name="theme" className={controlClass} defaultValue={theme}>
+          <option value="system">Ikuti perangkat</option>
           <option value="light">Terang</option>
           <option value="dark">Gelap</option>
         </select>

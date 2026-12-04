@@ -8,6 +8,7 @@ import "./globals.css";
 
 import { SpleshScreen } from "@/components/helper/spleshscreen.helper";
 import { SessionProvider } from "@/context/session.context";
+import { ThemeProvider } from "@/context/thema.context";
 import { Toaster } from "@/components/ui/toast";
 
 const geistSans = Geist({
@@ -36,12 +37,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('erp.theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
+              "try{var t=localStorage.getItem('erp.theme');var dark=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch(e){}",
           }}
         />
-        <Suspense fallback={<SpleshScreen open />}>
-          <SessionFrame>{children}</SessionFrame>
-        </Suspense>
+        <ThemeProvider>
+          <Suspense fallback={<SpleshScreen open />}>
+            <SessionFrame>{children}</SessionFrame>
+          </Suspense>
+        </ThemeProvider>
         <Toaster />
       </body>
     </html>
