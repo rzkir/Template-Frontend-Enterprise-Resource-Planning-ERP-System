@@ -1,57 +1,340 @@
 "use client";
 
 import * as React from "react";
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, CircleAlert, Download, Plus, ReceiptText, Search, TrendingUp, Wallet, Landmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
+import { toast } from "@/components/ui/toast";
 import { formatDate, formatIdr, formatPercent } from "@/lib/format";
 import { useSession } from "@/context/session.context";
 import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
+import { MetricCard } from "@/components/helper/card.helper";
+import { CashFlowChart } from "@/components/helper/charts.helper";
 import { DataTable } from "@/components/helper/table.helper";
-import { Field, IllustrativeNote, KpiCard, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
+import { FinanceTransactionDialog } from "@/components/dialog/finance.dialog";
+import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
 
-const config = { value: { label: "Nilai", color: "#60a5fa" } } satisfies ChartConfig;
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const subscribeToday = () => () => {};
+let cachedToday: Date | null = null;
+
+function readToday() {
+  cachedToday ??= new Date();
+  return cachedToday;
+}
+
+function monthChange(current: number, previous: number) {
+  if (!previous) return null;
+  const percent = ((current - previous) / Math.abs(previous)) * 100;
+  return `${percent.toLocaleString("id-ID", { maximumFractionDigits: 1, signDisplay: "exceptZero" })}%`;
+}
 
 export function FinanceHomePage() {
-  const { data } = useWorkspace();
-  const income = data.transactions.filter((item) => item.kind === "income" && item.status === "posted").reduce((sum, item) => sum + item.amount, 0);
-  const expense = data.transactions.filter((item) => item.kind === "expense" && item.status === "posted").reduce((sum, item) => sum + item.amount, 0);
-  const receivable = data.invoices.filter((item) => item.kind === "receivable").reduce((sum, item) => sum + (item.total - item.paid), 0);
-  const payable = data.invoices.filter((item) => item.kind === "payable").reduce((sum, item) => sum + (item.total - item.paid), 0);
+  const { session } = useSession();
+  const { data, can } = useWorkspace();
+  const [extra, setExtra] = React.useState<FinanceTransaction[]>([]);
+  const [kind, setKind] = React.useState<"all" | "income" | "expense">("all");
+  const [query, setQuery] = React.useState("");
+  const [showAll, setShowAll] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const today = React.useSyncExternalStore(subscribeToday, readToday, () => null);
+
+  const transactions = React.useMemo(() => [...extra, ...data.transactions], [extra, data.transactions]);
+  const posted = transactions.filter((item) => item.status === "posted");
+  const income = posted.filter((item) => item.kind === "income").reduce((sum, item) => sum + item.amount, 0);
+  const expense = posted.filter((item) => item.kind === "expense").reduce((sum, item) => sum + item.amount, 0);
   const cash = data.accounts.filter((item) => item.code.startsWith("1-1")).reduce((sum, item) => sum + item.openingBalance, 0);
+  const openInvoices = data.invoices.filter((item) => item.total > item.paid);
+  const receivableRows = openInvoices.filter((item) => item.kind === "receivable");
+  const payableRows = openInvoices.filter((item) => item.kind === "payable");
+  const receivable = receivableRows.reduce((sum, item) => sum + (item.total - item.paid), 0);
+  const payable = payableRows.reduce((sum, item) => sum + (item.total - item.paid), 0);
+  const position = receivable + payable;
+  const dueSoon = today
+    ? openInvoices.filter((item) => {
+        const days = (new Date(item.dueDate).getTime() - today.getTime()) / 86_400_000;
+        return days <= 7;
+      }).length
+    : 0;
+
+  const months = Array.from({ length: 12 }, (_, index) => {
+    const date = new Date(2026, index, 1);
+    const key = `${date.getFullYear()}-${index}`;
+    const rows = posted.filter((item) => {
+      const value = new Date(item.date);
+      return value.getFullYear() === 2026 && value.getMonth() === index;
+    });
+    return {
+      key,
+      month: monthNames[index],
+      income: rows.filter((item) => item.kind === "income").reduce((sum, item) => sum + item.amount, 0),
+      expense: rows.filter((item) => item.kind === "expense").reduce((sum, item) => sum + item.amount, 0),
+    };
+  });
+  const latest = [...months].reverse().find((item) => item.income || item.expense) ?? months[months.length - 1];
+  const previous = months[monthNames.indexOf(latest.month) - 1];
+  const budgets = data.budgets.filter((item) => item.status === "active");
+  const filtered = posted.filter((item) => {
+    const matchesKind = kind === "all" || item.kind === kind;
+    const text = `${item.number} ${item.description} ${item.category} ${item.method}`.toLowerCase();
+    return matchesKind && text.includes(query.trim().toLowerCase());
+  });
+  const visible = showAll || query ? filtered : filtered.slice(0, 5);
+
+  function exportTransactions() {
+    const escape = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
+    const lines = [
+      ["Nomor", "Uraian", "Kategori", "Tanggal", "Metode", "Jenis", "Nilai"].map(escape).join(","),
+      ...filtered.map((item) => [item.number, item.description, item.category, formatDate(item.date), item.method, item.kind, item.amount].map(escape).join(",")),
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "transaksi-keuangan.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    toast.add({ title: "Laporan transaksi berhasil diunduh", type: "success" });
+  }
+
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Pendapatan" value={formatIdr(income, true)} hint="Diposting" />
-        <KpiCard label="Pengeluaran" value={formatIdr(expense, true)} hint="Diposting" />
-        <KpiCard label="Laba bersih" value={formatIdr(income - expense, true)} hint="Ilustratif" />
-        <KpiCard label="Kas dan bank" value={formatIdr(cash, true)} hint="Saldo awal" />
+    <div>
+      <section id="ringkasan" className="scroll-mt-28">
+        <div className="mb-7 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-xs font-medium text-primary">
+              <CalendarDays className="size-3.5" />
+              <span>
+                {today
+                  ? new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(today)
+                  : "\u00a0"}
+              </span>
+            </div>
+            <h1 className="text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-[2.15rem]">Ringkasan keuangan</h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+              Selamat datang, {session?.name.split(" ")[0] ?? "tim keuangan"}. Berikut kondisi keuangan perusahaan hari ini.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button type="button" variant="outline" onClick={exportTransactions} className="h-10 rounded-xl px-4 shadow-none">
+              <Download className="size-4" /> Ekspor
+            </Button>
+            {can("finance", "create") ? (
+              <Button type="button" onClick={() => setOpen(true)} className="h-10 rounded-xl px-4 shadow-sm">
+                <Plus className="size-4" /> Transaksi baru
+              </Button>
+            ) : null}
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <MetricCard label="Saldo kas & bank" value={formatIdr(cash, true)} caption="Saldo awal akun kas" icon={Landmark} featured />
+          <MetricCard label="Pendapatan" value={formatIdr(income, true)} change={monthChange(latest.income, previous?.income ?? 0)} caption="dari bulan lalu" icon={ArrowDownLeft} />
+          <MetricCard label="Pengeluaran" value={formatIdr(expense, true)} change={monthChange(latest.expense, previous?.expense ?? 0)} caption="dari bulan lalu" icon={ArrowUpRight} negative />
+          <MetricCard label="Laba bersih" value={formatIdr(income - expense, true)} caption={income ? `margin ${formatPercent(((income - expense) / income) * 100)}` : "Belum ada pendapatan"} icon={Wallet} />
+        </div>
+      </section>
+
+      <div className="mt-5 grid items-stretch gap-5 xl:grid-cols-12">
+        <CashFlowChart data={months} />
+        <section id="posisi" className="flex scroll-mt-28 flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-xs sm:p-6 xl:col-span-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold tracking-[-0.02em]">Posisi keuangan</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Piutang dan utang terbuka</p>
+            </div>
+            <div className="grid size-9 place-items-center rounded-xl bg-accent text-primary">
+              <ReceiptText className="size-4" />
+            </div>
+          </div>
+          <div className="mt-6 space-y-5">
+            <div>
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">Piutang usaha</p>
+                  <p className="mt-1.5 text-xl font-semibold tracking-[-0.03em] tabular-nums">{formatIdr(receivable, true)}</p>
+                </div>
+                <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold text-primary">{receivableRows.length} faktur</span>
+              </div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${position ? (receivable / position) * 100 : 0}%` }} />
+              </div>
+            </div>
+            <div className="border-t border-border pt-5">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">Utang usaha</p>
+                  <p className="mt-1.5 text-xl font-semibold tracking-[-0.03em] tabular-nums">{formatIdr(payable, true)}</p>
+                </div>
+                <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-muted-foreground">{payableRows.length} faktur</span>
+              </div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-chart-2" style={{ width: `${position ? (payable / position) * 100 : 0}%` }} />
+              </div>
+            </div>
+          </div>
+          <div className="mt-5 flex items-center justify-between rounded-xl bg-muted/65 px-4 py-3.5">
+            <span className="text-xs font-medium text-muted-foreground">Selisih bersih</span>
+            <span className="text-sm font-semibold text-primary tabular-nums">{receivable - payable >= 0 ? "+" : ""}{formatIdr(receivable - payable, true)}</span>
+          </div>
+          <div className="mt-auto flex gap-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3.5 xl:mt-5">
+            <CircleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
+            <div>
+              <p className="text-xs font-semibold">Perlu perhatian</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                {dueSoon} faktur jatuh tempo dalam 7 hari ke depan atau sudah lewat.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
-      <div className="grid gap-4 xl:grid-cols-3">
-        <article className={cn(panelClass, "p-4 xl:col-span-2")}>
-          <h2 className="mb-2 text-sm font-medium">Tren bulanan ilustratif</h2>
-          <ChartContainer config={config} className="aspect-auto h-56 w-full">
-            <BarChart data={[{ label: "Sep", value: 80 }, { label: "Okt", value: 120 }, { label: "Nov", value: 90 }, { label: "Des", value: 140 }]}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="value" fill="var(--color-value)" radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ChartContainer>
-        </article>
-        <article className={cn(panelClass, "grid content-start gap-3 p-4 text-sm")}>
-          <h2 className="font-medium">Posisi</h2>
-          <p>Piutang terbuka {formatIdr(receivable)}</p>
-          <p>Utang terbuka {formatIdr(payable)}</p>
-          <p className="text-muted-foreground">Belum termasuk jurnal berimbang.</p>
-        </article>
+
+      <div className="mt-5 grid items-start gap-5 xl:grid-cols-12">
+        <section id="transaksi" className="min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs xl:col-span-8">
+          <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <h2 className="text-base font-semibold tracking-[-0.02em]">Transaksi terbaru</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Aktivitas keuangan yang sudah diposting</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari transaksi..." aria-label="Cari transaksi" className="h-8 w-44 rounded-xl pl-8 shadow-none" />
+              </div>
+              <div className="inline-flex self-start rounded-xl bg-muted p-1" role="group" aria-label="Filter transaksi">
+                {([
+                  ["all", "Semua"],
+                  ["income", "Masuk"],
+                  ["expense", "Keluar"],
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={kind === value}
+                    onClick={() => setKind(value)}
+                    className={cn("h-8 rounded-lg px-3 text-xs font-medium transition-all", kind === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-155 table-fixed border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-y border-border bg-muted/45 text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                  <th className="px-6 py-3">Uraian</th>
+                  <th className="w-28 px-4 py-3">Tanggal</th>
+                  <th className="w-32 px-4 py-3">Metode</th>
+                  <th className="w-40 px-6 py-3 text-right">Nilai</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {visible.map((item) => (
+                  <tr key={item.id} className="transition-colors hover:bg-muted/35">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className={cn("grid size-9 shrink-0 place-items-center rounded-xl", item.kind === "income" ? "bg-accent text-primary" : "bg-muted text-muted-foreground")}>
+                          {item.kind === "income" ? <ArrowDownLeft className="size-4" /> : <ArrowUpRight className="size-4" />}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="max-w-64 truncate font-medium">{item.description}</p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">{item.category}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 whitespace-nowrap text-muted-foreground">{formatDate(item.date)}</td>
+                    <td className="px-4 py-4 whitespace-nowrap text-muted-foreground">{item.method}</td>
+                    <td className={cn("px-6 py-4 text-right font-semibold whitespace-nowrap tabular-nums", item.kind === "income" ? "text-primary" : "text-foreground")}>
+                      {item.kind === "income" ? "+" : item.kind === "expense" ? "−" : ""}
+                      {formatIdr(item.amount)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {visible.length === 0 ? (
+              <div className="px-6 py-12 text-center">
+                <Search className="mx-auto size-5 text-muted-foreground" />
+                <p className="mt-3 text-sm font-medium">Transaksi tidak ditemukan</p>
+                <p className="mt-1 text-xs text-muted-foreground">Coba kata kunci atau filter yang berbeda.</p>
+              </div>
+            ) : null}
+          </div>
+          <div className="flex items-center justify-between border-t border-border bg-muted/25 px-5 py-3 sm:px-6">
+            <span className="text-xs text-muted-foreground">{filtered.length} transaksi ditemukan</span>
+            <button type="button" onClick={() => setShowAll((current) => !current)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
+              {showAll ? "Tampilkan lebih sedikit" : "Lihat semua transaksi"}
+              <ArrowUpRight className={cn("size-3.5 transition-transform", showAll && "rotate-90")} />
+            </button>
+          </div>
+        </section>
+
+        <section id="anggaran" className="scroll-mt-28 rounded-2xl border border-border/80 bg-card p-5 shadow-xs sm:p-6 xl:col-span-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold tracking-[-0.02em]">Realisasi anggaran</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Anggaran yang masih aktif</p>
+            </div>
+            <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">{budgets.length} aktif</span>
+          </div>
+          <div className="mt-6 space-y-6">
+            {budgets.map((budget) => {
+              const percent = budget.planned ? Math.round((budget.actual / budget.planned) * 100) : 0;
+              return (
+                <div key={budget.id}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-medium">{budget.name}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{budget.owner}</p>
+                    </div>
+                    <span className={cn("text-sm font-semibold tabular-nums", percent >= 80 ? "text-amber-600" : "text-foreground")}>{percent}%</span>
+                  </div>
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+                    <div className={cn("h-full rounded-full", percent >= 80 ? "bg-amber-500" : "bg-primary")} style={{ width: `${Math.min(percent, 100)}%` }} />
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground tabular-nums">
+                    {formatIdr(budget.actual, true)} <span className="text-border">/</span> {formatIdr(budget.planned, true)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+            <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent text-primary">
+              <TrendingUp className="size-4" />
+            </div>
+            <p className="text-xs leading-5 text-muted-foreground">
+              Rata-rata serapan{" "}
+              <span className="font-semibold text-foreground">
+                {budgets.length ? formatPercent(budgets.reduce((sum, item) => sum + (item.planned ? item.actual / item.planned : 0), 0) / budgets.length * 100) : "0%"}
+              </span>
+            </p>
+          </div>
+        </section>
       </div>
-      <IllustrativeNote />
+
+      <FinanceTransactionDialog
+        open={open}
+        onOpenChange={setOpen}
+        onSubmit={(input) => {
+          const item: FinanceTransaction = {
+            id: `tx_local_${extra.length + 1}`,
+            number: `TRX-2026-${String(transactions.length + 122).padStart(3, "0")}`,
+            date: new Date().toISOString().slice(0, 10),
+            status: "posted",
+            ...input,
+          };
+          setExtra((current) => [item, ...current]);
+          setKind("all");
+          setQuery("");
+          setOpen(false);
+          toast.add({ title: "Transaksi baru berhasil ditambahkan", description: `${item.description} · ${formatIdr(item.amount)}`, type: "success" });
+        }}
+      />
     </div>
   );
 }

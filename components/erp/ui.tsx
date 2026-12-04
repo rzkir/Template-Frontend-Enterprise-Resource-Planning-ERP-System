@@ -198,7 +198,7 @@ export function KpiCard({
   action?: React.ReactNode;
 }) {
   return (
-    <article className={cn(panelClass, "flex min-h-[148px] flex-col justify-between p-5")}>
+    <article className={cn(panelClass, "flex min-h-37 flex-col justify-between p-5")}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] text-slate-500">{label}</p>
         {trend ? <Trend value={trend} positive={positive} /> : null}
