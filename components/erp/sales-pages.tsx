@@ -7,7 +7,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { formatDate, formatIdr, uid } from "@/lib/format";
 import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
-import { DataTable } from "@/components/erp/data-table";
+import { DataTable } from "@/components/helper/table.helper";
 import { Field, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
 

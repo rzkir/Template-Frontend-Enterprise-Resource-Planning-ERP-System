@@ -28,7 +28,7 @@ import { readCookie } from "@/service/cookies.service";
 import { useWorkspace } from "@/context/workspace.context";
 import { useCache } from "@/hooks/cache";
 import { AccessDenied } from "@/components/erp/ui";
-import { LogoutSplashScreen } from "@/components/helper/logout-spleshscreen.helper";
+import { LogoutSplashScreen } from "@/components/helper/spleshscreen.helper";
 import { Sidebar, SidebarMenu } from "@/components/helper/sidebar.helper";
 
 type Heading = { title: string; description?: string };

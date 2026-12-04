@@ -22,7 +22,7 @@ import { useWorkspace } from "@/context/workspace.context";
 
 import { useCache } from "@/hooks/cache";
 
-import { DataTable } from "@/components/erp/data-table";
+import { DataTable } from "@/components/helper/table.helper";
 
 import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 

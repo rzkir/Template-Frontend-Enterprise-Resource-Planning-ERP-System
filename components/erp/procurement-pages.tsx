@@ -9,7 +9,7 @@ import { formatDate, formatIdr, uid } from "@/lib/format";
 import { useSession } from "@/context/session.context";
 import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
-import { DataTable } from "@/components/erp/data-table";
+import { DataTable } from "@/components/helper/table.helper";
 import { Field, StatusBadge, controlClass } from "@/components/erp/ui";
 
 export function RequestsPage() {
