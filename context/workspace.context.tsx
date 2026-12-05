@@ -6,8 +6,6 @@ import { toast } from "@/components/ui/toast";
 
 import { useCache } from "@/hooks/cache";
 
-import { allows } from "@/lib/permissions";
-
 import { uid } from "@/lib/format";
 
 import raw from "@/constants/data.json";
@@ -29,7 +27,7 @@ function freshData(): WorkspaceData {
 }
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
-  const { session } = useSession();
+  const { session, can, permissions, savePermissions } = useSession();
   const [data, setData] = React.useState<WorkspaceData>(freshData);
   const [storedPrefs, setStoredPrefs] = useCache("erp.prefs");
   const preferences = React.useMemo(() => {
@@ -40,7 +38,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       return data.preferences;
     }
   }, [data.preferences, storedPrefs]);
-  const workspace = React.useMemo(() => ({ ...data, preferences }), [data, preferences]);
+  const workspace = React.useMemo(() => ({ ...data, preferences, permissions }), [data, permissions, preferences]);
 
   const actor = session?.name ?? "Sistem";
 
@@ -50,14 +48,6 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       activities: [{ id: uid("ac"), actor, at: stamp(), ...activity }, ...current.activities],
     }),
     [actor],
-  );
-
-  const can = React.useCallback(
-    (module: ModuleId, action: Action) => {
-      if (!session) return false;
-      return allows(data.permissions, session.role, module, action);
-    },
-    [data.permissions, session],
   );
 
   const api = React.useMemo<WorkspaceContextValue>(() => {
@@ -70,6 +60,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       can,
       resetDemo: () => {
         setStoredPrefs(null);
+        savePermissions(null);
         setData(freshData());
         notify("Data demo dikembalikan", "Perubahan prototipe di memori telah direset.", "info");
       },
@@ -85,17 +76,12 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       },
       togglePermission: (role, module, action) => {
         if (role === "super_admin") return;
-        setData((current) => {
-          const existing = new Set(current.permissions[role]?.[module] ?? []);
-          if (existing.has(action)) existing.delete(action);
-          else existing.add(action);
-          return {
-            ...current,
-            permissions: {
-              ...current.permissions,
-              [role]: { ...current.permissions[role], [module]: [...existing] },
-            },
-          };
+        const existing = new Set(permissions[role]?.[module] ?? []);
+        if (existing.has(action)) existing.delete(action);
+        else existing.add(action);
+        savePermissions({
+          ...permissions,
+          [role]: { ...permissions[role], [module]: [...existing] },
         });
       },
       updateWorkflow: (workflow) => {
@@ -548,7 +534,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         notify("Pembayaran dicatat", "Angka ini ilustratif dan belum menjadi jurnal.");
       },
     };
-  }, [actor, can, log, preferences, setStoredPrefs, workspace]);
+  }, [actor, can, log, permissions, preferences, savePermissions, setStoredPrefs, workspace]);
 
   return <WorkspaceContext.Provider value={api}>{children}</WorkspaceContext.Provider>;
 }

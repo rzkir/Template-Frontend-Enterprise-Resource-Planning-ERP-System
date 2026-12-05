@@ -177,7 +177,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div role="tablist" className="inline-flex rounded-lg bg-muted p-0.5 text-sm">
-              {(["kanban", "list", "calendar"] as const).map((item) => (
+        {(["kanban", "list", "calendar"] as const).map((item) => (
                 <button
                   key={item}
                   role="tab"
@@ -188,9 +188,9 @@ export function ProjectDetailPage({ id }: { id: string }) {
                 >
                   {item === "kanban" ? "Papan" : item === "list" ? "Daftar" : "Linimasa"}
                 </button>
-              ))}
-            </div>
-            {view === "kanban" ? (
+        ))}
+      </div>
+      {view === "kanban" ? (
               <label className="flex items-center gap-2 text-xs text-muted-foreground">
                 <input type="checkbox" checked={hideCancelled} onChange={(event) => setHideCancelled(event.target.checked)} />
                 Sembunyikan dibatalkan
@@ -235,16 +235,16 @@ export function ProjectDetailPage({ id }: { id: string }) {
                           <span className="truncate">{task.assignee}</span>
                           <span className={cn("shrink-0", isLate(task, today) && "font-medium text-rose-600 dark:text-rose-400")}>{shortDate(task.dueDate)}</span>
                         </div>
-                      </article>
-                    ))}
+                </article>
+              ))}
                     {items.length === 0 ? <p className="rounded-lg border border-dashed border-border py-4 text-center text-xs text-muted-foreground">Seret tugas ke sini</p> : null}
-                  </section>
+            </section>
                 );
               })}
-            </div>
-          ) : null}
+        </div>
+      ) : null}
 
-          {view === "list" ? (
+      {view === "list" ? (
             <div className={cn(panel, "overflow-x-auto")}>
               <table className="w-full text-sm">
                 <thead className="text-left text-xs text-muted-foreground">
@@ -277,7 +277,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
                             {taskStatuses.map((status) => (
                               <option key={status.id} value={status.id}>{status.label}</option>
                             ))}
-                          </select>
+                </select>
                         </div>
                       </td>
                     </tr>
@@ -285,7 +285,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
                 </tbody>
               </table>
             </div>
-          ) : null}
+      ) : null}
 
           {view === "calendar" ? <Timeline tasks={tasks} milestones={milestones} today={today} /> : null}
         </div>
