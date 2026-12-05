@@ -9,6 +9,7 @@ import { formatDate, formatIdr, uid } from "@/lib/format";
 import { useWorkspace } from "@/context/workspace.context";
 import { DataTable } from "@/components/helper/table.helper";
 import { useHeading } from "@/components/erp/shell";
+import { useOpen } from "@/hooks/service";
 import { Field, StatusBadge } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
 
@@ -52,10 +53,10 @@ function isLate(task: Task, today: string) {
 export function ProjectsPage() {
   const router = useRouter();
   const { data, can, saveProject } = useWorkspace();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"project">();
   return (
     <div className="grid gap-3">
-      {can("projects", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Proyek baru</Button></div> : null}
+      {can("projects", "create") ? <div><Button type="button" onClick={() => open("project")}>Proyek baru</Button></div> : null}
       <DataTable
         rows={data.projects}
         getRowId={(row) => row.id}
@@ -71,7 +72,7 @@ export function ProjectsPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "project"} onOpenChange={(next) => setOpen("project", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Proyek baru</SheetTitle></SheetHeader>
           <form
@@ -93,7 +94,7 @@ export function ProjectsPage() {
                 status: "planned",
               };
               saveProject(project, true);
-              setOpen(false);
+              close("project");
               router.push(`/dashboard/project/${project.id}`);
             }}
           >
@@ -177,7 +178,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div role="tablist" className="inline-flex rounded-lg bg-muted p-0.5 text-sm">
-        {(["kanban", "list", "calendar"] as const).map((item) => (
+              {(["kanban", "list", "calendar"] as const).map((item) => (
                 <button
                   key={item}
                   role="tab"
@@ -188,9 +189,9 @@ export function ProjectDetailPage({ id }: { id: string }) {
                 >
                   {item === "kanban" ? "Papan" : item === "list" ? "Daftar" : "Linimasa"}
                 </button>
-        ))}
-      </div>
-      {view === "kanban" ? (
+              ))}
+            </div>
+            {view === "kanban" ? (
               <label className="flex items-center gap-2 text-xs text-muted-foreground">
                 <input type="checkbox" checked={hideCancelled} onChange={(event) => setHideCancelled(event.target.checked)} />
                 Sembunyikan dibatalkan
@@ -215,7 +216,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
                       setDrag(null);
                       setOver(null);
                     }}
-                    className={cn("flex min-h-[420px] flex-col gap-1.5 rounded-xl bg-muted/50 p-1.5", over === status.id && "bg-primary/10 ring-2 ring-primary/40")}
+                    className={cn("flex min-h-105 flex-col gap-1.5 rounded-xl bg-muted/50 p-1.5", over === status.id && "bg-primary/10 ring-2 ring-primary/40")}
                   >
                     <header className="flex items-center gap-2 px-1.5 py-1 text-xs font-medium">
                       <span className={cn("size-2 rounded-full", statusDot[status.id])} />
@@ -235,16 +236,16 @@ export function ProjectDetailPage({ id }: { id: string }) {
                           <span className="truncate">{task.assignee}</span>
                           <span className={cn("shrink-0", isLate(task, today) && "font-medium text-rose-600 dark:text-rose-400")}>{shortDate(task.dueDate)}</span>
                         </div>
-                </article>
-              ))}
+                      </article>
+                    ))}
                     {items.length === 0 ? <p className="rounded-lg border border-dashed border-border py-4 text-center text-xs text-muted-foreground">Seret tugas ke sini</p> : null}
-            </section>
+                  </section>
                 );
               })}
-        </div>
-      ) : null}
+            </div>
+          ) : null}
 
-      {view === "list" ? (
+          {view === "list" ? (
             <div className={cn(panel, "overflow-x-auto")}>
               <table className="w-full text-sm">
                 <thead className="text-left text-xs text-muted-foreground">
@@ -277,7 +278,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
                             {taskStatuses.map((status) => (
                               <option key={status.id} value={status.id}>{status.label}</option>
                             ))}
-                </select>
+                          </select>
                         </div>
                       </td>
                     </tr>
@@ -285,7 +286,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
                 </tbody>
               </table>
             </div>
-      ) : null}
+          ) : null}
 
           {view === "calendar" ? <Timeline tasks={tasks} milestones={milestones} today={today} /> : null}
         </div>
@@ -374,7 +375,7 @@ function ProjectSidebar({ tasks, milestones, today }: { tasks: Task[]; milestone
         <ol className="relative grid gap-3 border-l border-border pl-4">
           {milestones.map((item) => (
             <li key={item.id} className="relative">
-              <span className={cn("absolute top-1 -left-[21px] size-2.5 rotate-45", item.done ? "bg-emerald-500" : "bg-primary")} />
+              <span className={cn("absolute top-1 -left-5.25 size-2.5 rotate-45", item.done ? "bg-emerald-500" : "bg-primary")} />
               <p className={cn("font-medium", item.done && "text-muted-foreground line-through")}>{item.name}</p>
               <p className="text-xs text-muted-foreground">{shortDate(item.date)} · {item.done ? "Tercapai" : "Mendatang"}</p>
             </li>

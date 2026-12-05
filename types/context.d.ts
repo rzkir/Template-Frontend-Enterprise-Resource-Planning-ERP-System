@@ -1,3 +1,4 @@
+//=============================== Workspace Types ===============================//
 type WorkspaceContextValue = {
   data: WorkspaceData;
   can: (module: ModuleId, action: Action) => boolean;
@@ -71,4 +72,44 @@ type WorkspaceContextValue = {
   markNotification: (id: string) => void;
   markAllNotifications: () => void;
   recordPayment: (invoiceId: string, amount: number) => void;
+};
+
+//=============================== Session Types ===============================//
+type SessionContextValue = {
+  ready: boolean;
+  session: SessionUser | null;
+  permissions: PermissionMatrix;
+  can: (module: ModuleId, action: Action) => boolean;
+  savePermissions: (matrix: PermissionMatrix | null) => void;
+  signIn: (session: SessionUser, remember: boolean) => void;
+  signOut: () => void;
+  updateSession: (patch: Partial<SessionUser>) => void;
+};
+
+//=============================== Shortcut Types ===============================//
+type ShortcutId = (typeof SHORTCUTS)[number]["id"] | "escape";
+
+type Handler = () => void;
+
+type ShortcutContextValue = {
+  shortcuts: typeof SHORTCUTS;
+  register: (id: ShortcutId, handler: Handler) => () => void;
+};
+
+//=============================== SpleshScreen Types ===============================//
+type SpleshScreenContextValue = {
+  open: boolean;
+  show: () => void;
+  hide: () => void;
+};
+
+//=============================== Theme Types ===============================//
+type ThemeChoice = "system" | "light" | "dark";
+
+type ResolvedTheme = "light" | "dark";
+
+type ThemeContextValue = {
+  theme: ThemeChoice;
+  resolved: ResolvedTheme;
+  setTheme: (theme: ThemeChoice) => void;
 };

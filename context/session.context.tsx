@@ -1,24 +1,18 @@
 "use client";
 
 import * as React from "react";
+
 import { useCookie } from "@/hooks/cookies";
+
 import { useCache } from "@/hooks/cache";
+
 import { ACCESS_COOKIE, BASE_PERMISSIONS, PERMISSION_CACHE, SESSION_COOKIE, canRole } from "@/lib/access";
+
 import { clearCookie, writeCookie } from "@/service/cookies.service";
 
 const MONTH = 60 * 60 * 24 * 30;
-const SESSION = 60 * 60 * 12;
 
-type SessionContextValue = {
-  ready: boolean;
-  session: SessionUser | null;
-  permissions: PermissionMatrix;
-  can: (module: ModuleId, action: Action) => boolean;
-  savePermissions: (matrix: PermissionMatrix | null) => void;
-  signIn: (session: SessionUser, remember: boolean) => void;
-  signOut: () => void;
-  updateSession: (patch: Partial<SessionUser>) => void;
-};
+const SESSION = 60 * 60 * 12;
 
 const SessionContext = React.createContext<SessionContextValue | null>(null);
 

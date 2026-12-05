@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import data from "@/constants/data.json";
 
 export const metadata: Metadata = {
@@ -6,7 +7,8 @@ export const metadata: Metadata = {
     default: "Sinar ERP",
     template: "%s · Sinar ERP",
   },
-  description: "Sistem ERP PT Sinar Nusantara untuk operasional, keuangan, SDM, dan pengadaan.",
+  description:
+    "Sistem ERP PT Sinar Nusantara untuk operasional, keuangan, SDM, dan pengadaan.",
 };
 
 export type PageMeta = {
@@ -23,7 +25,11 @@ export function pageMetadata({ title, description, role }: PageMeta): Metadata {
   };
 }
 
-export function detailMetadata(title: string, role: ModuleId, description = ""): Metadata {
+export function detailMetadata(
+  title: string,
+  role: ModuleId,
+  description = "",
+): Metadata {
   return pageMetadata({ title, description, role });
 }
 
@@ -55,6 +61,12 @@ for (const nav of data.navigation) {
   }
 }
 
+pages["/shortcut"] = {
+  title: "Pintasan",
+  description: "Daftar pintasan keyboard di ruang kerja.",
+  role: "dashboard",
+};
+
 export const routeMeta: { pattern: string; meta: PageMeta }[] = [
   ...Object.entries(pages).map(([pattern, meta]) => ({ pattern, meta })),
   {
@@ -84,7 +96,9 @@ export function meta(href: string): Metadata {
 export function employeeDetailTitle(id: string) {
   const employee = data.employees.find((item) => item.id === id);
   return {
-    title: employee ? `${employee.firstName} ${employee.lastName}` : "Karyawan tidak ditemukan",
+    title: employee
+      ? `${employee.firstName} ${employee.lastName}`
+      : "Karyawan tidak ditemukan",
     description: employee?.employeeNumber ?? "Profil karyawan",
   };
 }

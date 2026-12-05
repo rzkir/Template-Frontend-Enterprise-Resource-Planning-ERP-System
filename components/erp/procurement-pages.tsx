@@ -9,6 +9,7 @@ import { formatDate, formatIdr, uid } from "@/lib/format";
 import { useSession } from "@/context/session.context";
 import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
+import { useOpen } from "@/hooks/service";
 import { DataTable } from "@/components/helper/table.helper";
 import { Field, StatusBadge, controlClass } from "@/components/erp/ui";
 
@@ -16,10 +17,10 @@ export function RequestsPage() {
   const { session } = useSession();
   const { data, can, savePurchaseRequest, createOrderFromRequest } = useWorkspace();
   const labels = useLabels();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"request">();
   return (
     <div className="grid gap-3">
-      {can("procurement", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Buat permintaan</Button></div> : null}
+      {can("procurement", "create") ? <div><Button type="button" onClick={() => open("request")}>Buat permintaan</Button></div> : null}
       <DataTable
         rows={data.purchaseRequests}
         getRowId={(row) => row.id}
@@ -37,7 +38,7 @@ export function RequestsPage() {
           { id: "act", header: "", cell: (row) => row.status === "approved" && can("procurement", "create") ? <Button type="button" size="sm" variant="outline" onClick={() => createOrderFromRequest(row.id)}>Buat PO</Button> : null },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "request"} onOpenChange={(next) => setOpen("request", next)}>
         <SheetContent className="overflow-y-auto">
           <SheetHeader><SheetTitle>Permintaan pembelian</SheetTitle></SheetHeader>
           <form
@@ -57,7 +58,7 @@ export function RequestsPage() {
                 estimatedTotal: quantity * estimate,
                 justification: String(form.get("why")),
               });
-              setOpen(false);
+              close("request");
             }}
           >
             <Field label="Departemen" required>
@@ -78,10 +79,10 @@ export function RequestsPage() {
 
 export function SuppliersPage() {
   const { data, can, saveSupplier } = useWorkspace();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"supplier">();
   return (
     <div className="grid gap-3">
-      {can("procurement", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Tambah pemasok</Button></div> : null}
+      {can("procurement", "create") ? <div><Button type="button" onClick={() => open("supplier")}>Tambah pemasok</Button></div> : null}
       <DataTable
         rows={data.suppliers}
         getRowId={(row) => row.id}
@@ -96,7 +97,7 @@ export function SuppliersPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "supplier"} onOpenChange={(next) => setOpen("supplier", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Pemasok baru</SheetTitle></SheetHeader>
           <form
@@ -115,7 +116,7 @@ export function SuppliersPage() {
                 status: "active",
               };
               saveSupplier(supplier, true);
-              setOpen(false);
+              close("supplier");
             }}
           >
             <Field label="Nama" required><Input name="name" required /></Field>

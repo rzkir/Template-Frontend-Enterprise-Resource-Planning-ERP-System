@@ -22,6 +22,7 @@ import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
 import { DataTable } from "@/components/helper/table.helper";
 import { useHeading } from "@/components/erp/shell";
+import { useOpen } from "@/hooks/service";
 import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ export function EmployeesPage() {
   const { data, can, archiveEmployee } = useWorkspace();
   const labels = useLabels();
   const [confirm, setConfirm] = React.useState<Employee[]>([]);
+  const { current, open, close, setOpen } = useOpen<"confirm">();
   const rows = data.employees.filter((item) => {
     if (session?.role === "employee") return item.id === session.employeeId;
     return true;
@@ -50,7 +52,7 @@ export function EmployeesPage() {
         getRowId={(row) => row.id}
         filename="karyawan"
         selectable={can("hr", "delete")}
-        bulkActions={can("hr", "delete") ? [{ label: "Arsipkan", onClick: setConfirm }] : []}
+        bulkActions={can("hr", "delete") ? [{ label: "Arsipkan", onClick: (rows) => { setConfirm(rows); open("confirm"); } }] : []}
         onRowClick={(row) => router.push(`/hr/employees/${row.id}`)}
         getSearchText={(row) => `${row.firstName} ${row.lastName} ${row.employeeNumber} ${row.email}`}
         filters={[
@@ -81,7 +83,7 @@ export function EmployeesPage() {
           { id: "join", header: "Bergabung", sortable: true, sortValue: (row) => row.joinDate, exportValue: (row) => row.joinDate, cell: (row) => formatDate(row.joinDate) },
         ]}
       />
-      <AlertDialog open={confirm.length > 0} onOpenChange={(open) => !open && setConfirm([])}>
+      <AlertDialog open={current === "confirm"} onOpenChange={(next) => { setOpen("confirm", next); if (!next) setConfirm([]); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Arsipkan karyawan?</AlertDialogTitle>
@@ -92,6 +94,7 @@ export function EmployeesPage() {
             <AlertDialogAction
               onClick={() => {
                 confirm.forEach((item) => archiveEmployee(item.id));
+                close("confirm");
                 setConfirm([]);
               }}
             >
@@ -302,7 +305,7 @@ export function EmployeeDetailPage({ id }: { id: string }) {
   const labels = useLabels();
   const employee = data.employees.find((item) => item.id === id);
   const [tab, setTab] = React.useState<(typeof tabs)[number]>("Ringkasan");
-  const [editing, setEditing] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"edit">();
   useHeading(employee ? `${employee.firstName} ${employee.lastName}` : "Karyawan tidak ditemukan", employee?.employeeNumber);
   if (!employee) return <p className="text-sm text-muted-foreground">Karyawan tidak ditemukan.</p>;
   const attendance = data.attendance.filter((item) => item.employeeId === id);
@@ -312,7 +315,7 @@ export function EmployeeDetailPage({ id }: { id: string }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap gap-2">
-        {can("hr", "update") ? <Button type="button" variant="outline" onClick={() => setEditing(true)}>Ubah</Button> : null}
+        {can("hr", "update") ? <Button type="button" variant="outline" onClick={() => open("edit")}>Ubah</Button> : null}
         {can("hr", "delete") ? <Button type="button" variant="destructive" onClick={() => archiveEmployee(id)}>Arsipkan</Button> : null}
       </div>
       <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-border">
@@ -357,7 +360,7 @@ export function EmployeeDetailPage({ id }: { id: string }) {
         {tab === "Dokumen" ? <div className="md:col-span-2">{employee.documents.map((item) => <p key={item.id}>{item.name} · {item.category}</p>)}</div> : null}
         {tab === "Aktivitas" ? <div className="md:col-span-2">{data.activities.filter((item) => item.target.includes(employee.employeeNumber) || item.description.includes(employee.firstName)).map((item) => <p key={item.id}>{formatDate(item.at)} · {item.actor} {item.action}</p>)}{data.activities.filter((item) => item.description.includes(employee.firstName)).length === 0 ? <p>Karyawan dibuat pada {formatDate(employee.createdAt)}.</p> : null}</div> : null}
       </article>
-      <Sheet open={editing} onOpenChange={setEditing}>
+      <Sheet open={current === "edit"} onOpenChange={(next) => setOpen("edit", next)}>
         <SheetContent className="overflow-y-auto">
           <SheetHeader><SheetTitle>Ubah karyawan</SheetTitle></SheetHeader>
           <form
@@ -366,7 +369,7 @@ export function EmployeeDetailPage({ id }: { id: string }) {
               event.preventDefault();
               const formData = new FormData(event.currentTarget);
               saveEmployee({ ...employee, phone: String(formData.get("phone")), address: String(formData.get("address")), employmentStatus: String(formData.get("status")) as Employee["employmentStatus"], updatedAt: new Date().toISOString() }, false);
-              setEditing(false);
+              close("edit");
             }}
           >
             <Field label="Telepon"><Input name="phone" defaultValue={employee.phone} /></Field>
@@ -389,15 +392,15 @@ export function EmployeeDetailPage({ id }: { id: string }) {
 export function DepartmentsPage() {
   const { data, can, saveDepartment } = useWorkspace();
   const labels = useLabels();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"department">();
   const [edit, setEdit] = React.useState<Department | null>(null);
   return (
     <div className="grid gap-3">
-      {can("hr", "create") ? <div><Button type="button" onClick={() => { setEdit(null); setOpen(true); }}>Tambah departemen</Button></div> : null}
+      {can("hr", "create") ? <div><Button type="button" onClick={() => { setEdit(null); open("department"); }}>Tambah departemen</Button></div> : null}
       <DataTable
         rows={data.departments}
         getRowId={(row) => row.id}
-        onRowClick={(row) => { setEdit(row); setOpen(true); }}
+        onRowClick={(row) => { setEdit(row); open("department"); }}
         getSearchText={(row) => `${row.name} ${row.code}`}
         columns={[
           { id: "code", header: "Kode", sortable: true, sortValue: (row) => row.code, cell: (row) => row.code },
@@ -409,7 +412,7 @@ export function DepartmentsPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "department"} onOpenChange={(next) => setOpen("department", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>{edit ? "Ubah departemen" : "Departemen baru"}</SheetTitle></SheetHeader>
           <form
@@ -428,7 +431,7 @@ export function DepartmentsPage() {
               };
               if (!department.name || !department.code) return;
               saveDepartment(department, !edit);
-              setOpen(false);
+              close("department");
             }}
           >
             <Field label="Nama" required><Input name="name" required defaultValue={edit?.name} /></Field>
@@ -594,6 +597,7 @@ export function PayrollPage() {
   const labels = useLabels();
   const [period, setPeriod] = React.useState("all");
   const [slip, setSlip] = React.useState<(typeof data.payroll)[number] | null>(null);
+  const { current, open, close } = useOpen<"slip">();
   const periods = [...new Set(data.payroll.map((item) => item.period))];
   const rows = data.payroll.filter((item) => period === "all" || item.period === period);
   return (
@@ -606,7 +610,7 @@ export function PayrollPage() {
       <DataTable
         rows={rows}
         getRowId={(row) => row.id}
-        onRowClick={setSlip}
+        onRowClick={(row) => { setSlip(row); open("slip"); }}
         getSearchText={(row) => `${labels.person(row.employeeId)} ${row.period}`}
         columns={[
           { id: "period", header: "Periode", cell: (row) => row.period },
@@ -619,7 +623,7 @@ export function PayrollPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={Boolean(slip)} onOpenChange={(open) => !open && setSlip(null)}>
+      <Sheet open={current === "slip"} onOpenChange={(next) => { if (!next) { close("slip"); setSlip(null); } }}>
         <SheetContent>
           <SheetHeader><SheetTitle>Pratinjau slip gaji</SheetTitle></SheetHeader>
           {slip ? (

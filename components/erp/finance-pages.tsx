@@ -10,6 +10,7 @@ import { toast } from "@/components/ui/toast";
 import { formatDate, formatIdr, formatPercent } from "@/lib/format";
 import { useSession } from "@/context/session.context";
 import { useWorkspace } from "@/context/workspace.context";
+import { useOpen } from "@/hooks/service";
 import { useLabels } from "@/components/erp/labels";
 import { MetricCard } from "@/components/helper/card.helper";
 import { CashFlowChart } from "@/components/helper/charts.helper";
@@ -40,7 +41,7 @@ export function FinanceHomePage() {
   const [kind, setKind] = React.useState<"all" | "income" | "expense">("all");
   const [query, setQuery] = React.useState("");
   const [showAll, setShowAll] = React.useState(false);
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"transaction">();
   const today = React.useSyncExternalStore(subscribeToday, readToday, () => null);
 
   const transactions = React.useMemo(() => [...extra, ...data.transactions], [extra, data.transactions]);
@@ -123,7 +124,7 @@ export function FinanceHomePage() {
               <Download className="size-4" /> Ekspor
             </Button>
             {can("finance", "create") ? (
-              <Button type="button" onClick={() => setOpen(true)} className="h-10 rounded-xl px-4 shadow-sm">
+              <Button type="button" onClick={() => open("transaction")} className="h-10 rounded-xl px-4 shadow-sm">
                 <Plus className="size-4" /> Transaksi baru
               </Button>
             ) : null}
@@ -318,8 +319,8 @@ export function FinanceHomePage() {
       </div>
 
       <FinanceTransactionDialog
-        open={open}
-        onOpenChange={setOpen}
+        open={current === "transaction"}
+        onOpenChange={(next) => setOpen("transaction", next)}
         onSubmit={(input) => {
           const item: FinanceTransaction = {
             id: `tx_local_${extra.length + 1}`,
@@ -331,7 +332,7 @@ export function FinanceHomePage() {
           setExtra((current) => [item, ...current]);
           setKind("all");
           setQuery("");
-          setOpen(false);
+          close("transaction");
           toast.add({ title: "Transaksi baru berhasil ditambahkan", description: `${item.description} · ${formatIdr(item.amount)}`, type: "success" });
         }}
       />
@@ -389,13 +390,14 @@ export function TransactionsPage() {
 export function InvoicesPage() {
   const { data, can, recordPayment } = useWorkspace();
   const [target, setTarget] = React.useState<(typeof data.invoices)[number] | null>(null);
+  const { current, open, close } = useOpen<"invoice">();
   const [amount, setAmount] = React.useState("");
   return (
     <div className="grid gap-3">
       <DataTable
         rows={data.invoices}
         getRowId={(row) => row.id}
-        onRowClick={setTarget}
+        onRowClick={(row) => { setTarget(row); open("invoice"); }}
         getSearchText={(row) => `${row.number} ${row.party}`}
         filters={[
           { id: "kind", label: "Jenis", value: (row) => row.kind, options: [{ value: "receivable", label: "Piutang" }, { value: "payable", label: "Utang" }] },
@@ -411,7 +413,7 @@ export function InvoicesPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>
+      <Sheet open={current === "invoice"} onOpenChange={(next) => { if (!next) { close("invoice"); setTarget(null); } }}>
         <SheetContent>
           <SheetHeader><SheetTitle>{target?.number}</SheetTitle></SheetHeader>
           {target ? (
@@ -422,6 +424,7 @@ export function InvoicesPage() {
                 if (!can("finance", "update")) return;
                 recordPayment(target.id, Number(amount));
                 setAmount("");
+                close("invoice");
                 setTarget(null);
               }}
             >
@@ -444,10 +447,10 @@ export function ExpensesPage() {
   const { session } = useSession();
   const { data, can, saveExpense, payExpense } = useWorkspace();
   const labels = useLabels();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"expense">();
   return (
     <div className="grid gap-3">
-      {can("finance", "create") || can("hr", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Buat klaim</Button></div> : null}
+      {can("finance", "create") || can("hr", "create") ? <div><Button type="button" onClick={() => open("expense")}>Buat klaim</Button></div> : null}
       <DataTable
         rows={session?.role === "employee" ? data.expenses.filter((item) => item.employeeId === session.employeeId) : data.expenses}
         getRowId={(row) => row.id}
@@ -465,7 +468,7 @@ export function ExpensesPage() {
           { id: "act", header: "", cell: (row) => row.status === "approved" && can("finance", "update") ? <Button type="button" size="sm" variant="outline" onClick={() => payExpense(row.id)}>Bayar</Button> : null },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "expense"} onOpenChange={(next) => setOpen("expense", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Klaim biaya</SheetTitle></SheetHeader>
           <form
@@ -484,7 +487,7 @@ export function ExpensesPage() {
                 description: String(formData.get("description")),
                 receipt: file instanceof File && file.name ? file.name : undefined,
               });
-              setOpen(false);
+              close("expense");
             }}
           >
             <Field label="Kategori" required><Input name="category" required defaultValue="Transport" /></Field>

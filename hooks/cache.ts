@@ -1,11 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { readCache, removeCache, subscribeCache, writeCache } from "@/service/cache.service";
+
+import {
+  readCache,
+  removeCache,
+  subscribeCache,
+  writeCache,
+} from "@/service/cache.service";
 
 export function useCache(key: string, serverValue: string | null = null) {
   const value = React.useSyncExternalStore(
-    React.useCallback((listener: () => void) => subscribeCache(key, listener), [key]),
+    React.useCallback(
+      (listener: () => void) => subscribeCache(key, listener),
+      [key],
+    ),
     () => readCache(key),
     () => serverValue,
   );

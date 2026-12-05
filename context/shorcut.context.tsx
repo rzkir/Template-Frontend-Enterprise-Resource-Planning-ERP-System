@@ -1,8 +1,11 @@
 "use client";
 
 import * as React from "react";
+
 import { nextTheme, useTheme } from "@/context/thema.context";
+
 import { useCache } from "@/hooks/cache";
+
 import { readCache } from "@/service/cache.service";
 
 export const SHORTCUTS = [
@@ -13,14 +16,6 @@ export const SHORTCUTS = [
   { id: "help", label: "Bantuan", keys: ["Ctrl", "/"] },
   { id: "theme", label: "Tema", keys: ["Ctrl", "\\"] },
 ] as const;
-
-type ShortcutId = (typeof SHORTCUTS)[number]["id"] | "escape";
-type Handler = () => void;
-
-type ShortcutContextValue = {
-  shortcuts: typeof SHORTCUTS;
-  register: (id: ShortcutId, handler: Handler) => () => void;
-};
 
 const ShortcutContext = React.createContext<ShortcutContextValue | null>(null);
 

@@ -18,6 +18,8 @@ import { formatDate, formatDateTime, formatIdr, uid } from "@/lib/format";
 
 import { useSession } from "@/context/session.context";
 
+import { useOpen } from "@/hooks/service";
+
 import { useWorkspace } from "@/context/workspace.context";
 
 import { useTheme } from "@/context/thema.context";
@@ -40,11 +42,11 @@ const docLabels: Record<DocumentItem["category"], string> = {
 
 export function AssetsPage() {
   const { data, can, saveAsset } = useWorkspace();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"asset">();
   return (
     <div className="grid gap-3">
       <IllustrativeNote>Penyusutan ditampilkan sebagai pratinjau garis lurus 5 tahun, bukan perhitungan akuntansi final.</IllustrativeNote>
-      {can("assets", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Catat aset</Button></div> : null}
+      {can("assets", "create") ? <div><Button type="button" onClick={() => open("asset")}>Catat aset</Button></div> : null}
       <DataTable
         rows={data.assets}
         getRowId={(row) => row.id}
@@ -61,7 +63,7 @@ export function AssetsPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "asset"} onOpenChange={(next) => setOpen("asset", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Aset baru</SheetTitle></SheetHeader>
           <form
@@ -82,7 +84,7 @@ export function AssetsPage() {
                 status: form.get("assignee") ? "assigned" : "available",
               };
               saveAsset(asset, true);
-              setOpen(false);
+              close("asset");
             }}
           >
             <Field label="Nama" required><Input name="name" required /></Field>
@@ -101,7 +103,7 @@ export function AssetsPage() {
 
 export function DocumentsPage() {
   const { data, can, addDocument, downloadDocument } = useWorkspace();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"document">();
   const [folder, setFolder] = React.useState("all");
   const folders = ["all", ...new Set(data.documents.map((item) => item.folder))];
   const rows = data.documents.filter((item) => folder === "all" || item.folder === folder);
@@ -113,7 +115,7 @@ export function DocumentsPage() {
             {item === "all" ? "Semua folder" : item}
           </Button>
         ))}
-        {can("documents", "create") ? <Button type="button" size="sm" onClick={() => setOpen(true)}>Tambah metadata</Button> : null}
+        {can("documents", "create") ? <Button type="button" size="sm" onClick={() => open("document")}>Tambah metadata</Button> : null}
       </div>
       <DataTable
         rows={rows}
@@ -130,7 +132,7 @@ export function DocumentsPage() {
           { id: "act", header: "", cell: (row) => <Button type="button" size="sm" variant="outline" onClick={() => downloadDocument(row.id)}>Unduh</Button> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "document"} onOpenChange={(next) => setOpen("document", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Dokumen</SheetTitle></SheetHeader>
           <form
@@ -145,7 +147,7 @@ export function DocumentsPage() {
                 owner: String(form.get("owner")),
                 expiresAt: String(form.get("expires") || "") || undefined,
               });
-              setOpen(false);
+              close("document");
             }}
           >
             <Field label="Nama berkas" required><Input name="name" required /></Field>
@@ -168,6 +170,7 @@ export function ApprovalsPage({ history = false }: { history?: boolean }) {
   const { data, can, decideApproval } = useWorkspace();
   const [box, setBox] = React.useState<"queue" | "mine">("queue");
   const [active, setActive] = React.useState<(typeof data.approvals)[number] | null>(null);
+  const { current, open, close } = useOpen<"approval">();
   const [note, setNote] = React.useState("");
   const rows = data.approvals.filter((item) => {
     if (history) return item.status !== "pending";
@@ -187,7 +190,7 @@ export function ApprovalsPage({ history = false }: { history?: boolean }) {
       <DataTable
         rows={rows}
         getRowId={(row) => row.id}
-        onRowClick={setActive}
+        onRowClick={(row) => { setActive(row); open("approval"); }}
         getSearchText={(row) => `${row.title} ${row.requesterName} ${row.summary}`}
         emptyTitle={history ? "Belum ada riwayat" : "Kotak masuk kosong"}
         emptyDescription="Pengajuan yang cocok dengan filter akan muncul di sini."
@@ -200,7 +203,7 @@ export function ApprovalsPage({ history = false }: { history?: boolean }) {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>
+      <Sheet open={current === "approval"} onOpenChange={(next) => { if (!next) { close("approval"); setActive(null); } }}>
         <SheetContent className="overflow-y-auto">
           <SheetHeader><SheetTitle>{active?.title}</SheetTitle></SheetHeader>
           {active ? (
@@ -220,9 +223,9 @@ export function ApprovalsPage({ history = false }: { history?: boolean }) {
                 <form className="grid gap-2" onSubmit={(event) => event.preventDefault()}>
                   <Field label="Catatan"><Textarea value={note} onChange={(event) => setNote(event.target.value)} /></Field>
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" onClick={() => { decideApproval(active.id, "approve", note); setActive(null); setNote(""); }}>Setujui</Button>
-                    <Button type="button" variant="outline" onClick={() => { decideApproval(active.id, "revision", note); setActive(null); setNote(""); }}>Minta revisi</Button>
-                    <Button type="button" variant="destructive" onClick={() => { decideApproval(active.id, "reject", note); setActive(null); setNote(""); }}>Tolak</Button>
+                    <Button type="button" onClick={() => { decideApproval(active.id, "approve", note); close("approval"); setActive(null); setNote(""); }}>Setujui</Button>
+                    <Button type="button" variant="outline" onClick={() => { decideApproval(active.id, "revision", note); close("approval"); setActive(null); setNote(""); }}>Minta revisi</Button>
+                    <Button type="button" variant="destructive" onClick={() => { decideApproval(active.id, "reject", note); close("approval"); setActive(null); setNote(""); }}>Tolak</Button>
                   </div>
                 </form>
               ) : null}
@@ -362,7 +365,7 @@ export function PermissionsPage() {
   const editable = can("settings", "manage");
   return (
     <div className={cn(panelClass, "overflow-x-auto p-3")}>
-      <table className="w-full min-w-[760px] text-xs">
+      <table className="w-full min-w-190 text-xs">
         <thead>
           <tr>
             <th className="p-2 text-left">Peran / modul</th>

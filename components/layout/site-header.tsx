@@ -1,23 +1,43 @@
 "use client";
 
 import * as React from "react";
+
 import Link from "next/link";
+
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, Menu, PanelLeftOpen, Plus, Search } from "lucide-react";
+
+import { Bell, Menu, PanelLeft, PanelLeftOpen, Plus, Search } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
+
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
 import { QUICK_LINKS } from "@/lib/navigation";
+
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+
 import { formatDateTime } from "@/lib/format";
+
 import { cn } from "@/lib/utils";
+
 import { useSession } from "@/context/session.context";
+
 import { useWorkspace } from "@/context/workspace.context";
+
 import { useCache } from "@/hooks/cache";
-import { useShortcut, useShortcuts } from "@/context/shorcut.context";
+
+import { useOpen } from "@/hooks/service";
+
+import { useShortcut } from "@/context/shorcut.context";
+
 import { ThemeToggle } from "@/components/layout/theme.toggle";
+
 import { ProfileMenu } from "@/components/layout/profile.menu";
+
 import { LogoutSplashScreen } from "@/components/helper/spleshscreen.helper";
 
 const OPEN_MOBILE = "erp:open-mobile";
@@ -34,6 +54,9 @@ const categoryLabel: Record<string, string> = {
 };
 
 type Heading = { title: string; description?: string };
+
+type Panel = "search" | "create" | "notice" | "theme" | "user" | "help" | "logout";
+
 const HeadingContext = React.createContext<{
   setOverride: (value: Heading | null) => void;
   override: Heading | null;
@@ -68,16 +91,9 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { session, signOut } = useSession();
   const { data, can, markNotification, markAllNotifications } = useWorkspace();
-  const shortcuts = useShortcuts();
   const [sidebar, setSidebar] = useCache("erp.sidebar", "open");
   const collapsed = sidebar === "collapsed";
-  const [searchOpen, setSearchOpen] = React.useState(false);
-  const [noticeOpen, setNoticeOpen] = React.useState(false);
-  const [helpOpen, setHelpOpen] = React.useState(false);
-  const [createOpen, setCreateOpen] = React.useState(false);
-  const [userOpen, setUserOpen] = React.useState(false);
-  const [themeOpen, setThemeOpen] = React.useState(false);
-  const [loggingOut, setLoggingOut] = React.useState(false);
+  const { current, open, close, toggle, setOpen } = useOpen<Panel>();
   const [logoutName, setLogoutName] = React.useState("");
   const [noticeFilter, setNoticeFilter] = React.useState("all");
   const [query, setQuery] = React.useState("");
@@ -92,46 +108,23 @@ export function SiteHeader() {
   }, [router]);
 
   const openSearch = React.useCallback(() => {
-    setSearchOpen(true);
-    setCreateOpen(false);
-    setNoticeOpen(false);
-    setUserOpen(false);
-    setThemeOpen(false);
+    open("search");
     searchRef.current?.querySelector("input")?.focus();
-  }, []);
-  useShortcut("escape", () => {
-    setSearchOpen(false);
-    setNoticeOpen(false);
-    setCreateOpen(false);
-    setUserOpen(false);
-    setThemeOpen(false);
-    setHelpOpen(false);
-  });
+  }, [open]);
+  useShortcut("escape", () => close());
   useShortcut("search", openSearch);
-  useShortcut("create", () => {
-    setCreateOpen((open) => !open);
-    setNoticeOpen(false);
-    setUserOpen(false);
-    setThemeOpen(false);
-    setSearchOpen(false);
-  });
-  useShortcut("notice", () => {
-    setNoticeOpen((open) => !open);
-    setCreateOpen(false);
-    setUserOpen(false);
-    setThemeOpen(false);
-    setSearchOpen(false);
-  });
-  useShortcut("help", () => setHelpOpen(true));
+  useShortcut("create", () => toggle("create"));
+  useShortcut("notice", () => toggle("notice"));
+  useShortcut("help", () => open("help"));
 
   React.useEffect(() => {
-    if (!searchOpen) return;
+    if (current !== "search") return;
     function onPointer(event: PointerEvent) {
-      if (!searchRef.current?.contains(event.target as Node)) setSearchOpen(false);
+      if (!searchRef.current?.contains(event.target as Node)) close("search");
     }
     window.addEventListener("pointerdown", onPointer);
     return () => window.removeEventListener("pointerdown", onPointer);
-  }, [searchOpen]);
+  }, [close, current]);
 
   if (!session) return null;
 
@@ -149,33 +142,40 @@ export function SiteHeader() {
       ...data.projects.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())).map((item) => ({ href: `/dashboard/project/${item.id}`, label: item.name, hint: "Proyek" })),
     ].slice(0, 8);
 
-  if (loggingOut) {
+  if (current === "logout") {
     return <LogoutSplashScreen open name={logoutName} onDone={finishLogout} />;
   }
 
   return (
     <>
-      <header className="no-print flex items-center justify-between gap-4 px-6 py-4">
+      <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <Button type="button" variant="ghost" size="icon-sm" className="md:hidden" onClick={() => window.dispatchEvent(new Event(OPEN_MOBILE))} aria-label="Buka navigasi">
+          <Button type="button" variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => window.dispatchEvent(new Event(OPEN_MOBILE))} aria-label="Buka menu">
             <Menu />
           </Button>
-          {collapsed ? (
-            <Tooltip>
-              <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="hidden animate-in fade-in slide-in-from-left-2 duration-300 lg:inline-flex" onClick={() => setSidebar("open")} aria-label="Buka menu" />}>
-                <PanelLeftOpen />
-              </TooltipTrigger>
-              <TooltipContent>
-                Buka menu
-                <KbdGroup>
-                  <Kbd>Ctrl</Kbd>
-                  <Kbd>B</Kbd>
-                </KbdGroup>
-              </TooltipContent>
-            </Tooltip>
-          ) : null}
-          <div ref={searchRef} className="relative w-full max-w-md">
-            <InputGroup className="h-9 rounded-xl bg-muted">
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className={cn("hidden lg:inline-flex", collapsed && "animate-in fade-in slide-in-from-left-2 duration-300")}
+                  onClick={() => setSidebar(collapsed ? "open" : "collapsed")}
+                  aria-label={collapsed ? "Buka menu" : "Sembunyikan menu"}
+                />
+              }
+            >
+              {collapsed ? <PanelLeftOpen /> : <PanelLeft />}
+            </TooltipTrigger>
+            <TooltipContent>{collapsed ? "Buka menu" : "Sembunyikan menu"}</TooltipContent>
+          </Tooltip>
+          <KbdGroup className="hidden shrink-0 lg:inline-flex" aria-label="Sembunyikan atau buka menu">
+            <Kbd>Ctrl</Kbd>
+            <Kbd>B</Kbd>
+          </KbdGroup>
+          <div ref={searchRef} className="relative w-full max-w-md min-w-0 flex-1">
+            <InputGroup className="h-10 rounded-xl border-border bg-card">
               <InputGroupAddon>
                 <Search />
               </InputGroupAddon>
@@ -183,10 +183,10 @@ export function SiteHeader() {
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
-                  setSearchOpen(true);
+                  open("search");
                 }}
-                onFocus={() => setSearchOpen(true)}
-                placeholder="Cari karyawan, produk, tagihan, proyek"
+                onFocus={() => open("search")}
+                placeholder="Cari karyawan, faktur, produk…"
                 aria-label="Pencarian lintas modul"
                 className="text-[13px]"
               />
@@ -199,7 +199,7 @@ export function SiteHeader() {
                 </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>
-            {searchOpen ? (
+            {current === "search" ? (
               <div className="absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-2xl bg-popover shadow-xl ring-1 ring-foreground/10">
                 <div className="max-h-80 overflow-y-auto p-2">
                   {query.trim().length < 2 ? <p className="px-2 py-6 text-center text-sm text-muted-foreground">Ketik minimal 2 karakter.</p> : null}
@@ -210,7 +210,7 @@ export function SiteHeader() {
                       type="button"
                       className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-sm hover:bg-muted"
                       onClick={() => {
-                        setSearchOpen(false);
+                        close("search");
                         setQuery("");
                         router.push(item.href);
                       }}
@@ -224,11 +224,12 @@ export function SiteHeader() {
             ) : null}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           <div className="relative">
             <Tooltip>
-              <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground" onClick={() => setCreateOpen((open) => !open)} aria-label="Buat cepat" aria-expanded={createOpen} />}>
+              <TooltipTrigger render={<Button type="button" className="hidden h-10 rounded-xl px-3 sm:inline-flex" onClick={() => toggle("create")} aria-label="Buat baru" aria-expanded={current === "create"} />}>
                 <Plus />
+                Buat baru
               </TooltipTrigger>
               <TooltipContent>
                 Buat cepat
@@ -238,11 +239,14 @@ export function SiteHeader() {
                 </KbdGroup>
               </TooltipContent>
             </Tooltip>
-            {createOpen ? (
+            <Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground sm:hidden" onClick={() => toggle("create")} aria-label="Buat baru">
+              <Plus />
+            </Button>
+            {current === "create" ? (
               <div className="absolute right-0 z-30 mt-2 w-56 rounded-xl bg-popover p-1 shadow-lg ring-1 ring-foreground/10">
                 {creates.length === 0 ? <p className="px-3 py-2 text-sm text-muted-foreground">Tidak ada tindakan untuk peran ini.</p> : null}
                 {creates.map((item) => (
-                  <Link key={item.href} href={item.href} onClick={() => setCreateOpen(false)} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">
+                  <Link key={item.href} href={item.href} onClick={() => close("create")} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">
                     {item.label}
                   </Link>
                 ))}
@@ -251,9 +255,9 @@ export function SiteHeader() {
           </div>
           <div className="relative">
             <Tooltip>
-              <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground" onClick={() => setNoticeOpen((open) => !open)} aria-label={`Notifikasi, ${unread} belum dibaca`} aria-expanded={noticeOpen} />}>
+              <TooltipTrigger render={<Button type="button" variant="ghost" size="icon" className="relative rounded-xl text-muted-foreground" onClick={() => toggle("notice")} aria-label={`Notifikasi, ${unread} belum dibaca`} aria-expanded={current === "notice"} />}>
                 <Bell />
-                {unread > 0 ? <span className="absolute top-1 right-1 size-1.5 rounded-full bg-primary" /> : null}
+                {unread > 0 ? <span className="absolute top-2 right-2 size-2 rounded-full bg-destructive ring-2 ring-background" /> : null}
               </TooltipTrigger>
               <TooltipContent>
                 Notifikasi
@@ -264,7 +268,7 @@ export function SiteHeader() {
                 </KbdGroup>
               </TooltipContent>
             </Tooltip>
-            {noticeOpen ? (
+            {current === "notice" ? (
               <div className="absolute right-0 z-30 mt-2 w-[min(92vw,360px)] rounded-2xl bg-popover p-2 shadow-xl ring-1 ring-foreground/10">
                 <div className="flex items-center justify-between px-2 py-1">
                   <p className="text-sm font-medium">Notifikasi</p>
@@ -288,7 +292,7 @@ export function SiteHeader() {
                       className="flex w-full flex-col gap-0.5 rounded-xl px-2 py-2 text-left hover:bg-muted"
                       onClick={() => {
                         markNotification(item.id);
-                        setNoticeOpen(false);
+                        close("notice");
                         router.push(item.href);
                       }}
                     >
@@ -305,44 +309,33 @@ export function SiteHeader() {
             ) : null}
           </div>
           <ThemeToggle
-            open={themeOpen}
-            onOpenChange={(open) => {
-              setThemeOpen(open);
-              if (open) setUserOpen(false);
-            }}
+            open={current === "theme"}
+            onOpenChange={(next) => setOpen("theme", next)}
           />
           <ProfileMenu
-            open={userOpen}
-            onOpenChange={(open) => {
-              setUserOpen(open);
-              if (open) setThemeOpen(false);
-            }}
-            onHelp={() => setHelpOpen(true)}
+            open={current === "user"}
+            onOpenChange={(next) => setOpen("user", next)}
+            onHelp={() => open("help")}
             onLogout={() => {
               setLogoutName(session.name);
-              setLoggingOut(true);
+              open("logout");
             }}
           />
         </div>
       </header>
-      <Sheet open={helpOpen} onOpenChange={setHelpOpen}>
+      <Sheet open={current === "help"} onOpenChange={(next) => setOpen("help", next)}>
         <SheetContent className="overflow-y-auto">
           <SheetHeader>
             <SheetTitle>Bantuan</SheetTitle>
           </SheetHeader>
           <div className="grid gap-3 px-4 text-sm text-muted-foreground">
-            <div className="grid gap-2 text-foreground">
-              {shortcuts.map((item) => (
-                <div key={item.label} className="flex items-center justify-between gap-3">
-                  <span>{item.label}</span>
-                  <KbdGroup>
-                    {item.keys.map((key) => (
-                      <Kbd key={key}>{key}</Kbd>
-                    ))}
-                  </KbdGroup>
-                </div>
-              ))}
-            </div>
+            <p>
+              Daftar pintasan keyboard ada di{" "}
+              <Link href="/shortcut" onClick={() => close("help")} className="font-medium text-foreground underline-offset-4 hover:underline">
+                halaman pintasan
+              </Link>
+              .
+            </p>
             <p>Gunakan menu kiri untuk berpindah modul. Izin yang terlihat mengikuti peran di menu profil.</p>
             <p>Kata sandi demo untuk semua akun: <span className="font-medium text-foreground">demo123</span></p>
             <p>Angka keuangan, pajak, dan penggajian belum dihitung oleh mesin akuntansi. Backend wajib memvalidasi ulang.</p>

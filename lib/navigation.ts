@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+
 import {
   BadgeCheck,
   BarChart3,
@@ -21,7 +22,9 @@ import {
   Wallet,
   Warehouse,
 } from "lucide-react";
+
 import data from "@/constants/data.json";
+
 import { routeMeta } from "@/hooks/metadata";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -51,21 +54,6 @@ function iconOf(name: string) {
   return ICONS[name] ?? FileText;
 }
 
-export type NavItem = {
-  href: string;
-  label: string;
-  description: string;
-  icon: LucideIcon;
-};
-
-export type NavModule = {
-  id: ModuleId;
-  label: string;
-  icon: LucideIcon;
-  href: string;
-  items: NavItem[];
-};
-
 export const NAV_MODULES: NavModule[] = data.navigation.map((item) => ({
   id: item.id as ModuleId,
   label: item.label,
@@ -79,13 +67,9 @@ export const QUICK_LINKS = data.quickLinks.map((item) => ({
   module: item.module as ModuleId,
 }));
 
-export type Crumb = { href: string; label: string };
-
-export type RouteMeta = {
-  title: string;
-  description: string;
-  crumbs: Crumb[];
-  module: ModuleId;
+export const COMPANY = {
+  name: data.company.name,
+  legalName: data.company.legalName,
 };
 
 function crumbsFor(pattern: string): Crumb[] {
@@ -104,6 +88,12 @@ function crumbsFor(pattern: string): Crumb[] {
       { href: "/hr/employees", label: "Detail" },
     ];
   }
+  if (pattern === "/shortcut") {
+    return [
+      { href: "/dashboard", label: "Beranda" },
+      { href: "/shortcut", label: "Pintasan" },
+    ];
+  }
   if (pattern === "/dashboard/project/:id") {
     return [
       { href: "/dashboard", label: "Beranda" },
@@ -111,7 +101,9 @@ function crumbsFor(pattern: string): Crumb[] {
       { href: "/dashboard/project", label: "Detail" },
     ];
   }
-  const nav = NAV_MODULES.find((item) => item.items.some((link) => link.href === pattern));
+  const nav = NAV_MODULES.find((item) =>
+    item.items.some((link) => link.href === pattern),
+  );
   const link = nav?.items.find((item) => item.href === pattern);
   if (!nav || !link) return [{ href: "/dashboard", label: "Beranda" }];
   return [
@@ -135,11 +127,15 @@ function matches(pattern: string, pathname: string) {
   const left = pattern.split("/").filter(Boolean);
   const right = pathname.split("/").filter(Boolean);
   if (left.length !== right.length) return false;
-  return left.every((part, index) => part.startsWith(":") || part === right[index]);
+  return left.every(
+    (part, index) => part.startsWith(":") || part === right[index],
+  );
 }
 
 export function matchRoute(pathname: string): RouteMeta {
-  const found = [...FLAT].sort((a, b) => b.pattern.length - a.pattern.length).find((item) => matches(item.pattern, pathname));
+  const found = [...FLAT]
+    .sort((a, b) => b.pattern.length - a.pattern.length)
+    .find((item) => matches(item.pattern, pathname));
   return (
     found?.meta ?? {
       title: "Sinar ERP",

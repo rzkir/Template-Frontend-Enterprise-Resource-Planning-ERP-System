@@ -10,6 +10,7 @@ import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
 import { DataTable } from "@/components/helper/table.helper";
 import { ProductDetailsSheet } from "@/components/helper/sheets.helper";
+import { useOpen } from "@/hooks/service";
 import { Field, IllustrativeNote, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +20,7 @@ function qtyOf(productId: string, stock: { productId: string; quantity: number }
 
 export function ProductsPage() {
   const { data, can, saveProduct } = useWorkspace();
-  const [creating, setCreating] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"create" | "detail">();
   const [product, setProduct] = React.useState<Product | null>(null);
   return (
     <div className="grid gap-3">
@@ -27,10 +28,10 @@ export function ProductsPage() {
         title="produk"
         rows={data.products}
         getRowId={(row) => row.id}
-        onRowClick={setProduct}
+        onRowClick={(row) => { setProduct(row); open("detail"); }}
         getSearchText={(row) => `${row.sku} ${row.name} ${row.category}`}
         filters={[{ id: "cat", label: "Kategori", value: (row) => row.category, options: [...new Set(data.products.map((item) => item.category))].map((value) => ({ value, label: value })) }]}
-        toolbarEnd={can("inventory", "create") ? <Button type="button" onClick={() => setCreating(true)}>Tambah produk</Button> : null}
+        toolbarEnd={can("inventory", "create") ? <Button type="button" onClick={() => open("create")}>Tambah produk</Button> : null}
         columns={[
           { id: "sku", header: "SKU", mono: true, sortValue: (row) => row.sku, cell: (row) => row.sku },
           { id: "name", header: "Produk", sortValue: (row) => row.name, cell: (row) => <span className="font-medium">{row.name}</span> },
@@ -41,8 +42,8 @@ export function ProductsPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <ProductDetailsSheet product={product} onClose={() => setProduct(null)} />
-      <Sheet open={creating} onOpenChange={setCreating}>
+      <ProductDetailsSheet product={current === "detail" ? product : null} onClose={() => { close("detail"); setProduct(null); }} />
+      <Sheet open={current === "create"} onOpenChange={(next) => setOpen("create", next)}>
         <SheetContent className="overflow-y-auto sm:max-w-md">
           <SheetHeader><SheetTitle>Produk baru</SheetTitle></SheetHeader>
           <form
@@ -61,7 +62,7 @@ export function ProductsPage() {
                 reorderPoint: Number(form.get("reorder")),
                 status: "active",
               }, true);
-              setCreating(false);
+              close("create");
             }}
           >
             <Field label="SKU" required><Input name="sku" required /></Field>
@@ -133,7 +134,7 @@ export function StockPage() {
 export function MovementsPage() {
   const { data, can, saveMovement, confirmTransfer } = useWorkspace();
   const labels = useLabels();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"transfer">();
   return (
     <div className="grid gap-3">
       <DataTable
@@ -142,7 +143,7 @@ export function MovementsPage() {
         getRowId={(row) => row.id}
         getSearchText={(row) => `${row.number} ${labels.product(row.productId)} ${row.note}`}
         filters={[{ id: "type", label: "Jenis", value: (row) => row.type, options: [{ value: "in", label: "Masuk" }, { value: "out", label: "Keluar" }, { value: "transfer", label: "Transfer" }, { value: "adjustment", label: "Penyesuaian" }, { value: "return", label: "Retur" }] }]}
-        toolbarEnd={can("inventory", "create") ? <Button type="button" onClick={() => setOpen(true)}>Transfer stok</Button> : null}
+        toolbarEnd={can("inventory", "create") ? <Button type="button" onClick={() => open("transfer")}>Transfer stok</Button> : null}
         columns={[
           { id: "no", header: "Nomor", mono: true, cell: (row) => row.number },
           { id: "date", header: "Tanggal", sortValue: (row) => row.date, cell: (row) => formatDate(row.date) },
@@ -154,7 +155,7 @@ export function MovementsPage() {
           { id: "act", header: "", align: "right", cell: (row) => row.status === "in_transit" && can("inventory", "update") ? <Button type="button" size="sm" variant="outline" onClick={() => confirmTransfer(row.id)}>Terima</Button> : null },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "transfer"} onOpenChange={(next) => setOpen("transfer", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Transfer antar gudang</SheetTitle></SheetHeader>
           <form
@@ -172,7 +173,7 @@ export function MovementsPage() {
                 note: String(form.get("note")),
                 status: "pending",
               });
-              setOpen(false);
+              close("transfer");
             }}
           >
             <Field label="Produk" required>

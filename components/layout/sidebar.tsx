@@ -2,172 +2,165 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { PanelLeftClose } from "lucide-react";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { usePathname, useRouter } from "next/navigation";
+import { ChevronDown, CircleHelp } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { NAV_MODULES, moduleFromPath, type NavItem, type NavModule } from "@/lib/navigation";
+import { COMPANY, NAV_MODULES, moduleFromPath } from "@/lib/navigation";
 import { useWorkspace } from "@/context/workspace.context";
 import { useCache } from "@/hooks/cache";
+import { useOpen } from "@/hooks/service";
 import { cn } from "@/lib/utils";
 
 const OPEN_MOBILE = "erp:open-mobile";
 
-function SidebarMenu({
-  label,
-  items,
-  activeHref,
-  onNavigate,
-}: {
-  label?: string;
-  items: NavItem[];
-  activeHref?: string;
-  onNavigate: () => void;
-}) {
+function mark(name: string) {
+  const parts = name.replace(/^PT\s+/i, "").split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "S") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
+
+function Nav({ onNavigate }: { onNavigate?: () => void }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { can, data } = useWorkspace();
+  const modules = NAV_MODULES.filter((item) => can(item.id, "view"));
+  const pending = data.approvals.filter((item) => item.status === "pending").length;
+  const routeModule = moduleFromPath(pathname);
+  const [manual, setManual] = React.useState<string | null | undefined>(undefined);
+  const openId = manual === undefined ? routeModule : manual;
+  const previousModule = React.useRef(routeModule);
+
+  React.useEffect(() => {
+    if (previousModule.current === routeModule) return;
+    previousModule.current = routeModule;
+    setManual(undefined);
+  }, [routeModule]);
+
+  const activeHref = modules
+    .flatMap((item) => item.items)
+    .sort((a, b) => b.href.length - a.href.length)
+    .find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.href;
+
+  function openModule(module: NavModule) {
+    const willOpen = openId !== module.id;
+    setManual(willOpen ? module.id : null);
+    if (willOpen) {
+      router.push(module.href);
+      onNavigate?.();
+    }
+  }
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-sidebar text-sidebar-foreground">
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 pt-4 pb-4" aria-label={label ?? "Menu"}>
-        <p className="px-2 py-1.5 text-[13px] font-medium text-sidebar-foreground">{label}</p>
-        {items.length === 0 ? <p className="px-2 py-2 text-xs text-slate-400">Tidak ada menu yang cocok.</p> : null}
-        {items.map((item) => {
-          const Icon = item.icon;
-          const active = item.href === activeHref;
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-3 px-5 py-6">
+        <div className="grid size-9 place-items-center rounded-xl bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground">
+          {mark(COMPANY.name)}
+        </div>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-sidebar-accent-foreground">{COMPANY.legalName}</p>
+          <p className="truncate text-xs text-sidebar-foreground/60">ERP Workspace</p>
+        </div>
+      </Link>
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4" aria-label="Modul">
+        <p className="px-3 pt-2 pb-2 text-[11px] font-medium tracking-wider text-sidebar-foreground/50 uppercase">Modul</p>
+        {modules.map((module) => {
+          const Icon = module.icon;
+          const open = openId === module.id;
+          const hasActive = module.href === activeHref || module.items.some((item) => item.href === activeHref);
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              onClick={onNavigate}
-              className={cn(
-                "relative flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                active && "bg-primary/10 font-medium text-primary hover:bg-primary/15 dark:bg-primary/15 dark:text-blue-300 dark:hover:bg-primary/20",
-              )}
-            >
-              <span
-                aria-hidden
+            <div key={module.id}>
+              <button
+                type="button"
+                onClick={() => openModule(module)}
+                aria-expanded={open}
                 className={cn(
-                  "absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-full bg-primary transition-opacity",
-                  active ? "opacity-100" : "opacity-0",
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
+                  hasActive && !open
+                    ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                    : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
                 )}
-              />
-              <Icon className={cn("size-3.5 shrink-0", active && "text-primary dark:text-blue-300")} />
-              <span className="truncate">{item.label}</span>
-            </Link>
+              >
+                <Icon className={cn("size-4 shrink-0", hasActive && "text-sidebar-primary")} />
+                <span className="min-w-0 flex-1 truncate">{module.label}</span>
+                {module.id === "approvals" && pending > 0 ? (
+                  <span className="rounded-full bg-sidebar-primary px-1.5 text-[11px] font-semibold text-sidebar-primary-foreground">{pending}</span>
+                ) : null}
+                {module.items.length > 0 ? (
+                  <ChevronDown className={cn("size-3.5 shrink-0 text-sidebar-foreground/45 transition-transform duration-200", open && "rotate-180")} />
+                ) : null}
+              </button>
+              {module.items.length > 0 ? (
+                <div
+                  inert={open ? undefined : true}
+                  className={cn("grid transition-[grid-template-rows,opacity] duration-200 ease-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+                >
+                  <div className="overflow-hidden">
+                    <ul className="my-1 ml-[21px] space-y-0.5 border-l border-sidebar-border pl-3.5">
+                      {module.items.map((item) => {
+                        const SubIcon = item.icon;
+                        const on = activeHref === item.href;
+                        return (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              title={item.description}
+                              aria-current={on ? "page" : undefined}
+                              onClick={onNavigate}
+                              className={cn(
+                                "flex w-full items-center gap-2.5 rounded-md py-1.5 pr-2 pl-2 text-left text-[13px] transition-colors",
+                                on
+                                  ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                                  : "text-sidebar-foreground/65 hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground",
+                              )}
+                            >
+                              <SubIcon className={cn("size-3.5 shrink-0", on ? "text-sidebar-primary" : "text-sidebar-foreground/40")} />
+                              <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              ) : null}
+            </div>
           );
         })}
       </nav>
+      <Link href="/shortcut" onClick={onNavigate} className="m-3 rounded-xl bg-sidebar-accent p-4 transition-colors hover:bg-sidebar-accent/80">
+        <p className="flex items-center gap-2 text-xs font-medium text-sidebar-accent-foreground">
+          <CircleHelp className="size-3.5" />
+          Butuh bantuan?
+        </p>
+        <p className="mt-1 text-xs text-sidebar-foreground/70">Lihat panduan dan pintasan ERP.</p>
+      </Link>
     </div>
   );
 }
 
-function ModuleRail({ modules, moduleId }: { modules: NavModule[]; moduleId: ModuleId }) {
-  return (
-    <aside className="no-print hidden w-18 shrink-0 flex-col items-center border-r border-sidebar-border bg-sidebar py-4 md:flex">
-      <Link href="/dashboard" className="mb-4 grid size-9 place-items-center rounded-xl bg-zinc-800 text-sm font-semibold text-white" aria-label="Sinar ERP">
-        S
-      </Link>
-      <nav className="flex min-h-0 flex-1 flex-col items-center gap-1.5 overflow-y-auto" aria-label="Modul">
-        {modules.map((item) => {
-          const Icon = item.icon;
-          const active = item.id === moduleId;
-          return (
-            <Tooltip key={item.id}>
-              <TooltipTrigger
-                render={
-                  <Link
-                    href={item.href}
-                    aria-label={item.label}
-                    className={cn(
-                      "grid size-9 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                      active && "bg-primary text-white hover:bg-primary hover:text-white",
-                    )}
-                  />
-                }
-              >
-                <Icon className="size-4.5" strokeWidth={1.75} />
-              </TooltipTrigger>
-              <TooltipContent side="right">{item.label}</TooltipContent>
-            </Tooltip>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-}
-
 export function Sidebar() {
-  const pathname = usePathname();
-  const { can } = useWorkspace();
-  const [sidebar, setSidebar] = useCache("erp.sidebar", "open");
+  const [sidebar] = useCache("erp.sidebar", "open");
   const collapsed = sidebar === "collapsed";
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"mobile">();
 
   React.useEffect(() => {
     function onOpen() {
-      setMobileOpen(true);
+      open("mobile");
     }
     window.addEventListener(OPEN_MOBILE, onOpen);
     return () => window.removeEventListener(OPEN_MOBILE, onOpen);
-  }, []);
-
-  const moduleId = moduleFromPath(pathname);
-  const allowedModules = NAV_MODULES.filter((item) => can(item.id, "view"));
-  const activeHref = allowedModules
-    .flatMap((item) => item.items)
-    .sort((a, b) => b.href.length - a.href.length)
-    .find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.href;
-  const currentModule = allowedModules.find((item) => item.id === moduleId) ?? allowedModules[0];
-  const menuItems = currentModule?.items ?? [];
-
-  function toggleSidebar() {
-    setSidebar(collapsed ? "open" : "collapsed");
-  }
-
-  const menu = (
-    <SidebarMenu
-      label={currentModule?.label}
-      items={menuItems}
-      activeHref={activeHref}
-      onNavigate={() => setMobileOpen(false)}
-    />
-  );
+  }, [open]);
 
   return (
     <>
-      <ModuleRail modules={allowedModules} moduleId={moduleId} />
-      <aside
-        aria-hidden={collapsed}
-        className={cn(
-          "no-print hidden shrink-0 overflow-hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width,opacity,border-color] duration-300 ease-out lg:flex",
-          collapsed ? "w-0 border-transparent opacity-0" : "w-62 opacity-100",
-        )}
-      >
-        <div className={cn("flex h-full w-62 flex-col", collapsed && "pointer-events-none")}>
-          {menu}
-          <button type="button" onClick={toggleSidebar} className="flex items-center gap-2 px-4 py-3 text-xs text-muted-foreground">
-            <PanelLeftClose className="size-3.5" />
-            Ciutkan
-            <KbdGroup className="ml-auto">
-              <Kbd>Ctrl</Kbd>
-              <Kbd>B</Kbd>
-            </KbdGroup>
-          </button>
-        </div>
+      <aside className={cn("no-print fixed inset-y-0 left-0 z-40 hidden w-64 lg:block", collapsed && "lg:hidden")}>
+        <Nav />
       </aside>
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-75 bg-card">
-          <SheetHeader>
-            <SheetTitle>Sinar ERP</SheetTitle>
+      <Sheet open={current === "mobile"} onOpenChange={(next) => setOpen("mobile", next)}>
+        <SheetContent side="left" className="w-64 border-0 bg-sidebar p-0">
+          <SheetHeader className="sr-only">
+            <SheetTitle>Navigasi</SheetTitle>
           </SheetHeader>
-          <div className="flex gap-2 overflow-x-auto px-4">
-            {allowedModules.map((item) => (
-              <Link key={item.id} href={item.href} onClick={() => setMobileOpen(false)} className="rounded-full bg-muted px-2.5 py-1 text-xs whitespace-nowrap">
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          {menu}
+          <Nav onNavigate={() => close("mobile")} />
         </SheetContent>
       </Sheet>
     </>

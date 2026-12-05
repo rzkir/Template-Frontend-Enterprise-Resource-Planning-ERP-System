@@ -1,7 +1,9 @@
 "use client";
 
 import { ArrowRight, Users } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
+
 import {
   Dialog,
   DialogClose,
@@ -11,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+
 import { ROLE_LABEL } from "@/lib/permissions";
 
 export function LoginDialog({ users, onPick }: { users: AppUser[]; onPick: (user: AppUser) => void }) {

@@ -2,16 +2,10 @@
 
 import * as React from "react";
 
-type SpleshScreenContextValue = {
-  open: boolean;
-  show: () => void;
-  hide: () => void;
-};
-
 const SpleshScreenContext = React.createContext<SpleshScreenContextValue>({
   open: false,
-  show: () => {},
-  hide: () => {},
+  show: () => { },
+  hide: () => { },
 });
 
 export function SpleshScreenProvider({ open, children }: { open: boolean; children: React.ReactNode }) {

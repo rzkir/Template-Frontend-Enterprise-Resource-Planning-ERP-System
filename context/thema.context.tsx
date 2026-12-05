@@ -8,16 +8,8 @@ import { readCache, subscribeCache } from "@/service/cache.service";
 
 export const THEME_KEY = "erp.theme";
 
-export type ThemeChoice = "system" | "light" | "dark";
-export type ResolvedTheme = "light" | "dark";
-
-type ThemeContextValue = {
-    theme: ThemeChoice;
-    resolved: ResolvedTheme;
-    setTheme: (theme: ThemeChoice) => void;
-};
-
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
+
 const ORDER: ThemeChoice[] = ["system", "dark", "light"];
 
 export function isThemeChoice(value: string | null): value is ThemeChoice {

@@ -11,6 +11,8 @@ import { AccessDenied } from "@/components/erp/ui";
 import { ShortcutProvider } from "@/context/shorcut.context";
 import { Sidebar } from "@/components/layout/sidebar";
 import { HeadingProvider, SiteHeader, useHeading } from "@/components/layout/site-header";
+import { useCache } from "@/hooks/cache";
+import { cn } from "@/lib/utils";
 
 export { useHeading };
 
@@ -19,6 +21,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { ready, session } = useSession();
   const { can } = useWorkspace();
+  const [sidebar] = useCache("erp.sidebar", "open");
+  const collapsed = sidebar === "collapsed";
 
   React.useEffect(() => {
     if (!ready || session || readCookie("erp_session")) return;
@@ -33,12 +37,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <ShortcutProvider>
       <HeadingProvider>
         <TooltipProvider delay={300}>
-          <div className="flex h-dvh overflow-hidden bg-background">
+          <div className="flex h-dvh overflow-hidden bg-background font-sans text-foreground">
             <Sidebar />
-            <div className="flex min-w-0 flex-1 flex-col bg-background text-foreground">
+            <div className={cn("flex min-w-0 flex-1 flex-col bg-background", collapsed ? "lg:pl-0" : "lg:pl-64")}>
               <SiteHeader />
-              <main className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-8">
-                {can(meta.module, "view") ? children : <AccessDenied />}
+              <main className="min-h-0 flex-1 overflow-y-auto">
+                <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:py-8">
+                  {can(meta.module, "view") ? children : <AccessDenied />}
+                </div>
               </main>
             </div>
           </div>

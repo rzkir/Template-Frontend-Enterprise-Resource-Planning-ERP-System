@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CircleHelp, LogOut } from "lucide-react";
+
+import { ChevronDown, CircleHelp, LogOut, Settings } from "lucide-react";
+
 import { ROLE_LABEL } from "@/lib/permissions";
+
 import { useSession } from "@/context/session.context";
+
 import { useWorkspace } from "@/context/workspace.context";
 
 export function ProfileMenu({
@@ -30,12 +34,13 @@ export function ProfileMenu({
 
   return (
     <div className="relative ml-1">
-      <button type="button" onClick={() => onOpenChange(!open)} className="flex items-center gap-2 rounded-full py-1 pr-1 pl-1 hover:bg-muted" aria-label="Menu profil" aria-expanded={open}>
-        <span className="grid size-8 place-items-center rounded-full bg-linear-to-br from-slate-200 to-slate-400 text-xs font-medium text-slate-800">{session.name.slice(0, 1)}</span>
+      <button type="button" onClick={() => onOpenChange(!open)} className="flex items-center gap-2 rounded-full p-1 pr-2 hover:bg-muted" aria-label="Menu profil" aria-expanded={open}>
+        <span className="grid size-8 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{session.name.slice(0, 1)}</span>
         <span className="hidden text-left leading-tight lg:block">
           <span className="block text-[13px] font-medium text-foreground">{session.name}</span>
           <span className="block text-[11px] text-muted-foreground">{ROLE_LABEL[session.role]}</span>
         </span>
+        <ChevronDown className="hidden size-4 text-muted-foreground lg:block" />
       </button>
       {open ? (
         <div className="absolute right-0 z-30 mt-2 w-64 rounded-2xl bg-popover p-2 shadow-xl ring-1 ring-foreground/10">
@@ -51,8 +56,9 @@ export function ProfileMenu({
               ))}
             </select>
           </label>
-          <Link href="/settings/preferences" onClick={() => onOpenChange(false)} className="mt-1 block rounded-lg px-2 py-2 text-sm hover:bg-muted">
-            Preferensi
+          <Link href="/settings/preferences" onClick={() => onOpenChange(false)} className="mt-1 flex items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-muted">
+            <Settings className="size-4" />
+            Pengaturan
           </Link>
           <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-muted" onClick={onHelp}>
             <CircleHelp className="size-4" />

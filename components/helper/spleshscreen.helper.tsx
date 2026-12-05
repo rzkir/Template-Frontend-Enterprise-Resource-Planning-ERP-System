@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 import { Check, Loader2 } from "lucide-react";
+
 import { useSpleshScreen } from "@/context/spleshscreen.context";
 
 export function SpleshScreen({ open }: { open?: boolean }) {
@@ -11,7 +13,7 @@ export function SpleshScreen({ open }: { open?: boolean }) {
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-background" role="status" aria-live="polite" aria-busy="true">
-      <div className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 size-144 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
       <div className="relative flex flex-col items-center text-center">
         <div className="relative grid size-20 place-items-center">
           <span className="absolute inset-0 animate-ping rounded-3xl bg-primary/20" />
@@ -44,12 +46,14 @@ export function LogoutSplashScreen({
   onDone?: () => void;
 }) {
   const [done, setDone] = useState(0);
+  const [shown, setShown] = useState(open);
+  if (open !== shown) {
+    setShown(open);
+    if (open) setDone(0);
+  }
 
   useEffect(() => {
-    if (!open) {
-      setDone(0);
-      return;
-    }
+    if (!open) return;
     const ticks = STEPS.map((_, i) => window.setTimeout(() => setDone(i + 1), STEP_MS * (i + 1)));
     const finish = window.setTimeout(() => onDone?.(), STEP_MS * STEPS.length + TAIL_MS);
     return () => {
@@ -70,7 +74,7 @@ export function LogoutSplashScreen({
       aria-live="polite"
       aria-busy="true"
     >
-      <div className="pointer-events-none absolute -bottom-48 left-1/2 size-[34rem] -translate-x-1/2 rounded-full bg-primary/12 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 left-1/2 size-136 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl" />
 
       <section className="relative w-full max-w-sm rounded-2xl border bg-card p-7 shadow-sm">
         <div className="flex items-center gap-3">

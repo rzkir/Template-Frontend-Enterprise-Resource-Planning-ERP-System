@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { formatDate, formatIdr, uid } from "@/lib/format";
 import { useWorkspace } from "@/context/workspace.context";
 import { useLabels } from "@/components/erp/labels";
+import { useOpen } from "@/hooks/service";
 import { DataTable } from "@/components/helper/table.helper";
 import { Field, StatusBadge, controlClass, panelClass } from "@/components/erp/ui";
 import { cn } from "@/lib/utils";
@@ -23,10 +24,10 @@ const stages: { id: Lead["stage"]; label: string }[] = [
 
 export function CustomersPage() {
   const { data, can, saveCustomer } = useWorkspace();
-  const [open, setOpen] = React.useState(false);
+  const { current, open, close, setOpen } = useOpen<"customer">();
   return (
     <div className="grid gap-3">
-      {can("sales", "create") ? <div><Button type="button" onClick={() => setOpen(true)}>Tambah pelanggan</Button></div> : null}
+      {can("sales", "create") ? <div><Button type="button" onClick={() => open("customer")}>Tambah pelanggan</Button></div> : null}
       <DataTable
         rows={data.customers}
         getRowId={(row) => row.id}
@@ -40,7 +41,7 @@ export function CustomersPage() {
           { id: "status", header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
         ]}
       />
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={current === "customer"} onOpenChange={(next) => setOpen("customer", next)}>
         <SheetContent>
           <SheetHeader><SheetTitle>Pelanggan baru</SheetTitle></SheetHeader>
           <form
@@ -59,7 +60,7 @@ export function CustomersPage() {
                 status: "active",
               };
               saveCustomer(customer, true);
-              setOpen(false);
+              close("customer");
             }}
           >
             <Field label="Nama" required><Input name="name" required /></Field>

@@ -1,9 +1,13 @@
 "use client";
 
 import * as React from "react";
+
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
+
 import { formatIdr } from "@/lib/format";
+
 import { cn } from "@/lib/utils";
 
 const chartConfig = {

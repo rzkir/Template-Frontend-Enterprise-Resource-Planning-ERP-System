@@ -1,8 +1,11 @@
 "use client";
 
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import { useTheme, type ThemeChoice } from "@/context/thema.context";
+
+import { useTheme } from "@/context/thema.context";
+
 import { cn } from "@/lib/utils";
 
 const choices: { id: ThemeChoice; label: string; icon: LucideIcon }[] = [
