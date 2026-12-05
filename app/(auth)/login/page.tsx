@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
-
 import { LoginScreen } from "@/components/erp/auth-screen";
+import { meta } from "@/hooks/metadata";
 
-export const metadata: Metadata = { title: "Masuk · Sinar ERP" };
+export const metadata = meta("/login");
 export const instant = false;
 
 export default function Page() {

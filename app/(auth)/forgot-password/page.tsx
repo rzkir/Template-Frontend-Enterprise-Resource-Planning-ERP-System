@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 import { ForgotScreen } from "@/components/erp/auth-screen";
 
-export const metadata: Metadata = { title: "Lupa kata sandi · Sinar ERP" };
+import { meta } from "@/hooks/metadata";
+
+export const metadata = meta("/forgot-password");
 
 export default function Page() {
   return <ForgotScreen />;

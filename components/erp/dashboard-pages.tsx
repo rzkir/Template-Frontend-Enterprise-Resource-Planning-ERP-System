@@ -244,7 +244,7 @@ export function DashboardPage() {
               {data.projects.filter((item) => item.status === "active").map((item) => (
                 <li key={item.id}>
                   <div className="flex justify-between text-sm">
-                    <Link href={`/projects/${item.id}`}>{item.name}</Link>
+                    <Link href={`/dashboard/project/${item.id}`}>{item.name}</Link>
                     <span className="tabular-nums">{item.progress}%</span>
                   </div>
                   <div className="mt-1 h-1.5 rounded-full bg-muted">

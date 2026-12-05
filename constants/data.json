@@ -2151,7 +2151,7 @@
       "category": "project",
       "title": "Tugas mendekati tenggat",
       "body": "Review anggaran fase 2 jatuh tempo 8 Des.",
-      "href": "/projects/prj_1",
+      "href": "/dashboard/project/prj_1",
       "read": false,
       "createdAt": "2026-12-04T00:30:00.000Z"
     }
@@ -2991,9 +2991,9 @@
       "id": "projects",
       "label": "Proyek",
       "icon": "FolderKanban",
-      "href": "/projects",
+      "href": "/dashboard/project",
       "items": [
-        { "href": "/projects", "label": "Daftar proyek", "description": "Anggaran, progres, dan tim.", "icon": "FolderKanban" }
+        { "href": "/dashboard/project", "label": "Daftar proyek", "description": "Anggaran, progres, dan tim.", "icon": "FolderKanban" }
       ]
     },
     {
@@ -3054,6 +3054,6 @@
     { "href": "/finance/expenses", "label": "Klaim biaya", "module": "finance" },
     { "href": "/procurement/requests", "label": "Permintaan pembelian", "module": "procurement" },
     { "href": "/sales/leads", "label": "Prospek", "module": "sales" },
-    { "href": "/projects", "label": "Proyek", "module": "projects" }
+    { "href": "/dashboard/project", "label": "Proyek", "module": "projects" }
   ]
 }

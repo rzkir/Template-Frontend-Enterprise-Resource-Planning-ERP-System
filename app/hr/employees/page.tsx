@@ -1,0 +1,8 @@
+import { EmployeesPage } from "@/components/erp/hr-pages";
+import { meta } from "@/hooks/metadata";
+
+export const metadata = meta("/hr/employees");
+
+export default function Page() {
+  return <EmployeesPage />;
+}

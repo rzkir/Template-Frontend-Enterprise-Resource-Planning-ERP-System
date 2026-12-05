@@ -27,14 +27,14 @@ export function MetricCard({
         featured ? "border-primary bg-primary text-primary-foreground" : "border-border/80 bg-card text-card-foreground",
       )}
     >
-      {featured ? <div className="pointer-events-none absolute -top-16 -right-12 size-44 rounded-full border-[28px] border-primary-foreground/5" /> : null}
+      {featured ? <div className="pointer-events-none absolute -top-16 -right-12 size-44 rounded-full border-28 border-primary-foreground/5" /> : null}
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className={cn("text-sm font-medium", featured ? "text-primary-foreground/75" : "text-muted-foreground")}>{label}</p>
           <p className="mt-3 truncate text-[clamp(1.35rem,2vw,1.8rem)] font-semibold tracking-[-0.035em] tabular-nums">{value}</p>
         </div>
         <div className={cn("grid size-10 shrink-0 place-items-center rounded-xl", featured ? "bg-primary-foreground/12 text-primary-foreground" : "bg-accent text-primary")}>
-          <Icon className="size-[18px]" />
+          <Icon className="size-4.5" />
         </div>
       </div>
       <div className="relative mt-5 flex items-center gap-2 text-xs">

@@ -22,6 +22,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import data from "@/constants/data.json";
+import { routeMeta } from "@/hooks/metadata";
 
 const ICONS: Record<string, LucideIcon> = {
   BadgeCheck,
@@ -87,85 +88,48 @@ export type RouteMeta = {
   module: ModuleId;
 };
 
-const FLAT: { pattern: string; meta: RouteMeta }[] = [];
-
-for (const nav of NAV_MODULES) {
-  for (const item of nav.items) {
-    FLAT.push({
-      pattern: item.href,
-      meta: {
-        title: item.label,
-        description: item.description,
-        module: nav.id,
-        crumbs: [
-          { href: "/dashboard", label: "Beranda" },
-          { href: nav.href, label: nav.label },
-          { href: item.href, label: item.label },
-        ],
-      },
-    });
+function crumbsFor(pattern: string): Crumb[] {
+  if (pattern === "/login" || pattern === "/forgot-password") return [];
+  if (pattern === "/hr/employees/new") {
+    return [
+      { href: "/dashboard", label: "Beranda" },
+      { href: "/hr/employees", label: "Karyawan" },
+      { href: "/hr/employees/new", label: "Baru" },
+    ];
   }
+  if (pattern === "/hr/employees/:id") {
+    return [
+      { href: "/dashboard", label: "Beranda" },
+      { href: "/hr/employees", label: "Karyawan" },
+      { href: "/hr/employees", label: "Detail" },
+    ];
+  }
+  if (pattern === "/dashboard/project/:id") {
+    return [
+      { href: "/dashboard", label: "Beranda" },
+      { href: "/dashboard/project", label: "Proyek" },
+      { href: "/dashboard/project", label: "Detail" },
+    ];
+  }
+  const nav = NAV_MODULES.find((item) => item.items.some((link) => link.href === pattern));
+  const link = nav?.items.find((item) => item.href === pattern);
+  if (!nav || !link) return [{ href: "/dashboard", label: "Beranda" }];
+  return [
+    { href: "/dashboard", label: "Beranda" },
+    { href: nav.href, label: nav.label },
+    { href: link.href, label: link.label },
+  ];
 }
 
-FLAT.push(
-  {
-    pattern: "/hr/employees/new",
-    meta: {
-      title: "Karyawan baru",
-      description: "Lengkapi data pribadi, kepegawaian, dan dokumen.",
-      module: "hr",
-      crumbs: [
-        { href: "/dashboard", label: "Beranda" },
-        { href: "/hr/employees", label: "Karyawan" },
-        { href: "/hr/employees/new", label: "Baru" },
-      ],
-    },
+const FLAT: { pattern: string; meta: RouteMeta }[] = routeMeta.map((item) => ({
+  pattern: item.pattern,
+  meta: {
+    title: item.meta.title,
+    description: item.meta.description,
+    module: item.meta.role,
+    crumbs: crumbsFor(item.pattern),
   },
-  {
-    pattern: "/hr/employees/:id",
-    meta: {
-      title: "Detail karyawan",
-      description: "Profil, kehadiran, cuti, dan riwayat.",
-      module: "hr",
-      crumbs: [
-        { href: "/dashboard", label: "Beranda" },
-        { href: "/hr/employees", label: "Karyawan" },
-        { href: "/hr/employees", label: "Detail" },
-      ],
-    },
-  },
-  {
-    pattern: "/projects/:id",
-    meta: {
-      title: "Detail proyek",
-      description: "Tugas, tonggak, dan anggaran.",
-      module: "projects",
-      crumbs: [
-        { href: "/dashboard", label: "Beranda" },
-        { href: "/projects", label: "Proyek" },
-        { href: "/projects", label: "Detail" },
-      ],
-    },
-  },
-  {
-    pattern: "/login",
-    meta: {
-      title: "Masuk",
-      description: "Masuk ke ruang kerja.",
-      module: "dashboard",
-      crumbs: [],
-    },
-  },
-  {
-    pattern: "/forgot-password",
-    meta: {
-      title: "Lupa kata sandi",
-      description: "Pulihkan akses akun.",
-      module: "dashboard",
-      crumbs: [],
-    },
-  },
-);
+}));
 
 function matches(pattern: string, pathname: string) {
   const left = pattern.split("/").filter(Boolean);
